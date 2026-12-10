@@ -16,6 +16,7 @@ URLS = [f"https://www.metoc.navy.mil/jtwc/products/{STORM}web.txt",
         f"https://www.nrlmry.navy.mil/atcf_web/docs/current_storms/{STORM}web.txt"]
 HTML = os.environ.get("HTML_FILE", "index.html")
 MVT = timezone(timedelta(hours=5))
+KADH = (1.87, 73.52)
 MALE = (4.175, 73.51)
 
 
@@ -102,10 +103,18 @@ def pt(p):
     return {"t": iso(p["t"]), "la": p["la"], "lo": p["lo"], "kt": p["kt"], "g": p["g"], "r34": p["r34"], "r50": p["r50"], "r64": p["r64"]}
 
 
+def _rel(la, lo, ref):
+    dx = (lo - ref[1]) * 111.32 * math.cos(math.radians((la + ref[0]) / 2)); dy = (la - ref[0]) * 110.6
+    return math.hypot(dx, dy), (math.degrees(math.atan2(dx, dy)) + 360) % 360
+
+
 def where(la, lo):
-    dx = (lo - MALE[1]) * 111.32 * math.cos(math.radians((la + MALE[0]) / 2)); dy = (la - MALE[0]) * 110.6
-    d = math.hypot(dx, dy); b = (math.degrees(math.atan2(dx, dy)) + 360) % 360
-    return f"~{int(round(d / 10.0) * 10)} km {['N','NE','E','SE','S','SW','W','NW'][int((b + 22.5) // 45) % 8]} of Malé"
+    """Distance/bearing from Laamu Kadhdhoo when within 250 km (the expected crossing), else from Male."""
+    pts16 = ['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSW','SW','WSW','W','WNW','NW','NNW']
+    d, b = _rel(la, lo, KADH)
+    name, step = "Laamu Kadhdhoo", 5
+    if d > 250: d, b = _rel(la, lo, MALE); name, step = "Malé", 10
+    return f"~{int(round(d / step) * step)} km {pts16[int((b + 11.25) // 22.5) % 16]} of {name}"
 
 
 def main():
