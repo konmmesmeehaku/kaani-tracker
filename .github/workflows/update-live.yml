@@ -1,0 +1,33 @@
+name: Update live JTWC data
+
+on:
+  schedule:
+    - cron: "7 * * * *"   # every hour at :07 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: update-live
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Refresh JTWC data
+        run: python3 scripts/update_live.py
+      - name: Commit and request a Pages build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- index.html; then echo "Nothing to commit"; exit 0; fi
+          git config user.name "kaani-tracker bot"
+          git config user.email "actions@users.noreply.github.com"
+          git commit -am "Auto-update JTWC data $(TZ=Indian/Maldives date '+%d %b %H:%M') MVT"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" >/dev/null || echo "Pages build request skipped (it may deploy on its own)"
