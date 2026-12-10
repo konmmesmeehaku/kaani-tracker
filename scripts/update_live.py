@@ -51,6 +51,7 @@ def ts(ddhhmm, ref):
         try: c = datetime(y, mo, d, h, m, tzinfo=timezone.utc)
         except ValueError: continue
         if best is None or abs(c - ref) < abs(best - ref): best = c
+    if best is None: raise ValueError(f"bad date/time {ddhhmm}")
     return best
 
 
@@ -134,4 +135,11 @@ def main():
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        sys.exit(main())
+    except SystemExit:
+        raise
+    except Exception:
+        import traceback
+        warn("Unexpected error, page left unchanged: " + traceback.format_exc().replace("\n", " | "))
+        sys.exit(0)

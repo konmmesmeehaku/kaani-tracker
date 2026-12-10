@@ -18,16 +18,24 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: Refresh JTWC data
         run: python3 scripts/update_live.py
-      - name: Commit and request a Pages build
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Show what changed
+        run: git diff --stat || true
+      - name: Commit and push
         run: |
           if git diff --quiet -- index.html; then echo "Nothing to commit"; exit 0; fi
           git config user.name "kaani-tracker bot"
           git config user.email "actions@users.noreply.github.com"
-          git commit -am "Auto-update JTWC data $(TZ=Indian/Maldives date '+%d %b %H:%M') MVT"
-          git pull --rebase origin main
+          git add index.html
+          git commit -m "Auto-update JTWC data $(TZ=Indian/Maldives date '+%d %b %H:%M') MVT"
+          git fetch origin main
+          git rebase origin/main
           git push origin HEAD:main
-          gh api -X POST "repos/${{ github.repository }}/pages/builds" >/dev/null || echo "Pages build request skipped (it may deploy on its own)"
+      - name: Request a Pages build
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds"
