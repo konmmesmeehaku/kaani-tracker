@@ -21,7 +21,7 @@ The page is available in English and Dhivehi (Thaana, right-to-left). Use the bu
   `LIVE.dv.src` equals the English headline; otherwise the page shows the English summary with a short note.
   When you change the English summary, update `LIVE.dv` (and its `src`) too.
 - The Dhivehi wording should be checked by a native speaker before it is relied on for public safety messaging.
-- Font: Noto Sans Thaana (SIL OFL, `fonts/NotoSansThaana-LICENSE.txt`).
+- Fonts: Sangu Suruhee for Dhivehi headings (SIL OFL, `fonts/SanguSuruhee-LICENSE.txt`) and Noto Sans Thaana for Dhivehi body text (SIL OFL, `fonts/NotoSansThaana-LICENSE.txt`).
 
 ## How it stays up to date
 | Part | How |
