@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>(function(){var l='en';try{var q=new URLSearchParams(location.search).get('lang');if(q==='dv'||q==='en'){l=q;try{localStorage.setItem('kaani-lang',q)}catch(e){}}else{l=localStorage.getItem('kaani-lang')||((navigator.language||'').slice(0,2)==='dv'?'dv':'en')}}catch(e){}var d=document.documentElement;d.dataset.lang=l;d.lang=l;if(l==='dv')d.dir='rtl'})()</script>
+<script src="i18n.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cyclone Kaani Dashboard</title>
@@ -27,6 +29,22 @@ h1,h2,h3,p{margin:0}h1,h2{text-wrap:balance;line-height:1.08}
 a{color:var(--blu)}
 @font-face{font-family:Faruma;src:url("fonts/Faruma.ttf") format("truetype");font-display:swap}
 .dv{font-family:Faruma,sans-serif;direction:rtl;unicode-bidi:isolate}
+@font-face{font-family:"Noto Thaana";src:url("fonts/NotoSansThaana-400.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Noto Thaana";src:url("fonts/NotoSansThaana-700.woff2") format("woff2");font-weight:600 700;font-display:swap}
+@font-face{font-family:"Noto Thaana";src:url("fonts/NotoSansThaana-800.woff2") format("woff2");font-weight:800;font-display:swap}
+.lgb{border:1.5px solid var(--line);background:var(--soft);border-radius:999px;padding:6px 14px;font-weight:700;font-size:13.5px;cursor:pointer;min-height:36px}
+.hdr-r{display:flex;align-items:center;gap:12px}
+html[data-lang=dv] body,html[data-lang=dv] .leaflet-container,html[data-lang=dv] .atl,html[data-lang=dv] .leaflet-tooltip.tip{font-family:"Noto Thaana","Plus Jakarta Sans",system-ui,sans-serif}
+html[data-lang=dv] body{line-height:1.8}
+html[data-lang=dv] h1,html[data-lang=dv] h2{line-height:1.5}
+html[data-lang=dv] .hero h1{max-width:none;font-size:clamp(24px,2.4vw,30px)}
+html[data-lang=dv] .k,html[data-lang=dv] .sub{letter-spacing:0}
+html[data-lang=dv] .big{line-height:1.2}
+html[data-lang=dv] .tbar button,html[data-lang=dv] .mini button,html[data-lang=dv] .seg button{line-height:1.5}
+html[data-lang=dv] .big small,html[data-lang=dv] .st .v small{direction:ltr;text-align:start}
+#lmap,#tR,#tK,#tdS,#mg{direction:ltr}
+.leaflet-tooltip{unicode-bidi:plaintext}
+
 button,select,input{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--blu);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -57,7 +75,7 @@ grid-template-areas:
 @media(max-width:1100px){.grid{grid-template-columns:repeat(6,minmax(0,1fr));grid-template-areas:"hero hero hero hero hero hero" "alert alert alert alert alert alert" "map map map map map map" "wind wind wind surge surge surge" "isl isl isl isl isl isl" "when when when when when when" "atl atl atl tide tide tide" "sos sos sos mod mod mod" "todo todo todo todo todo todo"}}
 @media(max-width:640px){.grid{grid-template-columns:minmax(0,1fr);gap:10px;grid-template-areas:"hero" "alert" "map" "wind" "surge" "isl" "when" "atl" "tide" "sos" "todo" "mod"}.t{padding:16px}:root{--r:18px}}
 </style>
-<header class="bar"><div class="brand"><svg width="26" height="26" viewBox="-13 -13 26 26" aria-hidden="true"><path d="M0-9C6-9 9-4 8.5 1.5M0 9C-6 9-9 4-8.5-1.5" stroke="var(--red)" stroke-width="3" fill="none" stroke-linecap="round"/><circle r="3" fill="var(--red)"/></svg>Cyclone Kaani · Maldives</div><span class="live"><i></i><span id="asof">–</span></span></header>
+<header class="bar"><div class="brand"><svg width="26" height="26" viewBox="-13 -13 26 26" aria-hidden="true"><path d="M0-9C6-9 9-4 8.5 1.5M0 9C-6 9-9 4-8.5-1.5" stroke="var(--red)" stroke-width="3" fill="none" stroke-linecap="round"/><circle r="3" fill="var(--red)"/></svg><span data-i="brand">Cyclone Kaani · Maldives</span></div><div class="hdr-r"><button class="lgb" id="lang" type="button" lang="dv" aria-label="Language / ބަސް">ދިވެހި</button><span class="live"><i></i><span id="asof">–</span></span></div></header>
 
 <main class="grid">
 
@@ -76,11 +94,11 @@ grid-template-areas:
 <section class="t hero" aria-label="Summary">
  <svg class="spin" viewBox="-50 -50 100 100" aria-hidden="true"><path d="M0-40C26-40 42-18 38 8M0 40C-26 40-42 18-38-8M-12-26C6-30 22-14 20 4M12 26C-6 30-22 14-20-4" stroke="currentColor" stroke-width="7" fill="none" stroke-linecap="round"/></svg>
  <div><span class="cat" id="cat">–</span><h1 id="headline" style="margin-top:12px">–</h1><p id="subline" style="margin-top:8px">–</p></div>
- <div class="cd"><b id="cd">–</b><span id="cdl">until the core reaches the atolls</span></div>
+ <div class="cd"><b id="cd">–</b><span id="cdl" data-i="cdl">until the core reaches the atolls</span></div>
 </section>
 
-<section class="t" style="grid-area:wind"><div class="k">Wind at crossing</div><div class="big" id="sWind">–<small>km/h</small></div><div class="sub" id="sGust">–</div></section>
-<section class="t" style="grid-area:surge"><div class="k">Storm surge · waves</div><div class="big" id="sSurge">–<small>m</small></div><div class="sub" id="sWaves">–</div></section>
+<section class="t" style="grid-area:wind"><div class="k" data-i="k_wind">Wind at crossing</div><div class="big" id="sWind">–<small>km/h</small></div><div class="sub" id="sGust">–</div></section>
+<section class="t" style="grid-area:surge"><div class="k" data-i="k_surge">Storm surge · waves</div><div class="big" id="sSurge">–<small>m</small></div><div class="sub" id="sWaves">–</div></section>
 
 <style>
 .alv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:4px 0 10px}
@@ -88,7 +106,7 @@ grid-template-areas:
 .alv div span{display:block;font-weight:500;font-size:11.5px;margin-top:2px}
 .alv div.on{opacity:1;filter:none;border-color:var(--red);box-shadow:0 2px 10px rgba(0,0,0,.12)}
 </style>
-<section class="t" style="grid-area:alert"><div class="k">MMS alert level</div>
+<section class="t" style="grid-area:alert"><div class="k" data-i="k_alert">MMS alert level</div>
 <div class="alv" id="alv"><div data-l="white" style="background:#fff;color:#111;border-color:#d6dde1">White<span>storm heading here</span></div><div data-l="yellow" style="background:var(--yel);color:#111">Yellow<span>within 24 h</span></div><div data-l="orange" style="background:var(--org);color:#111">Orange<span>within 12 h</span></div><div data-l="red" style="background:var(--red);color:#fff">Red<span>within 6 h</span></div></div>
 <p class="sub" id="alNote" style="margin:0">–</p></section>
 
@@ -97,7 +115,7 @@ grid-template-areas:
 .mapc{position:relative;flex:1;min-height:420px}.wnd{position:absolute;inset:0;z-index:900;background:var(--tile)}.wnd iframe{width:100%;height:100%;border:0}.wnd .lk{position:absolute;left:10px;bottom:10px;box-shadow:0 2px 10px rgba(0,0,0,.25)}.wnd[hidden],.tl[hidden]{display:none!important}
 #lmap{position:absolute;inset:0;background:var(--sea)}
 .leaflet-container{font:13px "Plus Jakarta Sans",sans-serif;background:var(--sea)}
-.tbar{display:flex;flex-wrap:wrap;gap:6px;padding:10px;background:var(--tile)}.tbar button{border:1.5px solid var(--line);background:var(--soft);border-radius:999px;padding:8px 14px;font-size:13.5px;font-weight:700;cursor:pointer;min-height:40px;white-space:nowrap}.tbar button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}.tbar .tg{margin-left:auto}.tbar .tg[aria-pressed=true]{background:#5b3fc0;border-color:#5b3fc0}
+.tbar{display:flex;flex-wrap:wrap;gap:6px;padding:10px;background:var(--tile)}.tbar button{border:1.5px solid var(--line);background:var(--soft);border-radius:999px;padding:8px 14px;font-size:13.5px;font-weight:700;cursor:pointer;min-height:40px;white-space:nowrap}.tbar button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}.tbar .tg{margin-inline-start:auto}.tbar .tg[aria-pressed=true]{background:#5b3fc0;border-color:#5b3fc0}
 .leaflet-bar a{background:var(--tile)!important;color:var(--ink)!important;border-color:var(--line)!important}
 .seg{display:inline-flex;flex-wrap:wrap;background:var(--tile);border-radius:999px;padding:4px;gap:2px;box-shadow:0 2px 10px rgba(0,0,0,.12);pointer-events:auto}
 .seg button{border:0;background:none;padding:8px 13px;border-radius:999px;font-size:13.5px;font-weight:700;cursor:pointer;min-height:38px;white-space:nowrap}
@@ -112,23 +130,23 @@ grid-template-areas:
 .play{width:46px;height:46px;border-radius:50%;border:0;background:var(--red);color:#fff;font-size:16px;font-weight:800;cursor:pointer}
 .tl input{width:100%;accent-color:var(--red);height:28px;margin:2px 0 0}
 .tlh{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13px}.tlh b{font-size:15.5px;white-space:nowrap}
-.pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:800;background:var(--yel);color:#111;margin-left:6px;vertical-align:1px}
+.pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:800;background:var(--yel);color:#111;margin-inline-start:6px;vertical-align:1px}
 .pill.now{background:var(--red);color:#fff}.pill.past{background:#8fa3aa;color:#fff}
 .tks{position:relative;height:14px;font-size:11.5px;color:var(--mute)}.tks span{position:absolute;transform:translateX(-50%);white-space:nowrap}
 .mkey{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--mute);padding:0 16px 12px;background:var(--tile)}
-.mkey i{display:inline-block;width:16px;height:3px;border-radius:2px;vertical-align:3px;margin-right:5px}
+.mkey i{display:inline-block;width:16px;height:3px;border-radius:2px;vertical-align:3px;margin-inline-end:5px}
 .leaflet-tooltip.tip{font:12.5px "Plus Jakarta Sans",sans-serif}
 .atl{background:none;border:0;box-shadow:none;font:700 11px "Plus Jakarta Sans",sans-serif;color:var(--mute);text-shadow:0 0 3px var(--sea),0 0 3px var(--sea),0 0 3px var(--sea)}.atl::before{display:none}
 @media(max-width:640px){.map{min-height:0}.mapc{min-height:460px}.leg{max-width:calc(100% - 72px);font-size:11.5px}.leg .b,.leg .tk{width:160px}.tbar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.tbar button{padding:8px 6px;font-size:13px}.tbar .tg{margin:0;grid-column:span 3}.ro{top:auto;bottom:12px;right:12px;left:12px;max-width:none}}
 </style>
 <section class="t map" aria-label="Storm map">
- <div class="tbar" role="group" aria-label="Map layer" id="lay"><button data-f="wind" aria-pressed="true">Wind</button><button data-f="rain" aria-pressed="false">Rain</button><button data-f="wave" aria-pressed="false">Waves</button><button data-f="sat" aria-pressed="false">Live satellite</button><button data-f="hit" aria-pressed="false">Hit chance</button><button data-f="live" aria-pressed="false">Live model</button><button id="ensB" class="tg" aria-pressed="false">82 model tracks</button></div>
+ <div class="tbar" role="group" aria-label="Map layer" id="lay"><button data-f="wind" aria-pressed="true" data-i="b_wind">Wind</button><button data-f="rain" aria-pressed="false" data-i="b_rain">Rain</button><button data-f="wave" aria-pressed="false" data-i="b_wave">Waves</button><button data-f="sat" aria-pressed="false" data-i="b_sat">Live satellite</button><button data-f="hit" aria-pressed="false" data-i="b_hit">Hit chance</button><button data-f="live" aria-pressed="false" data-i="b_live">Live model</button><button id="ensB" class="tg" aria-pressed="false" data-i="b_ens">82 model tracks</button></div>
  <div class="mapc"><div id="lmap" role="application" aria-label="Interactive map of Cyclone Kaani"></div>
-  <div class="ro" id="ro" hidden></div><div class="leg" id="leg" hidden></div><div class="load" id="load">Loading map…</div><div class="wnd" id="wnd" hidden><iframe id="wf" title="Live ECMWF wind model from Windy" referrerpolicy="no-referrer" allowfullscreen></iframe><a class="lk" target="_blank" rel="noopener" href="https://www.windy.com/?ecmwf,2.5,74,6">Open in Windy ↗</a></div></div>
+  <div class="ro" id="ro" hidden></div><div class="leg" id="leg" hidden></div><div class="load" id="load" data-i="load">Loading map…</div><div class="wnd" id="wnd" hidden><iframe id="wf" title="Live ECMWF wind model from Windy" referrerpolicy="no-referrer" allowfullscreen></iframe><a class="lk" target="_blank" rel="noopener" href="https://www.windy.com/?ecmwf,2.5,74,6" data-i="windy">Open in Windy ↗</a></div></div>
  <div class="tl"><button class="play" id="play" aria-label="Play">▶</button>
   <div><div class="tlh"><span><b id="tL">–</b><span class="pill" id="tP">Forecast</span></span><span class="m sub" style="margin:0" id="tS"></span></div>
   <input type="range" id="tR" min="0" max="105" value="0" aria-label="Time"><div class="tks" id="tK"></div></div></div>
- <div class="mkey"><span><i style="background:#2b55b0"></i>IMD official track</span><span><i style="background:var(--red)"></i>JTWC track</span><span><i style="background:transparent;border-top:2px dashed #b08900;height:0"></i>Gale-force edge now</span><span>Tap the map for conditions · tap a dot for your island</span></div>
+ <div class="mkey"><span><i style="background:#2b55b0"></i><span data-i="key_imd">IMD official track</span></span><span><i style="background:var(--red)"></i><span data-i="key_jt">JTWC track</span></span><span><i style="background:transparent;border-top:2px dashed #b08900;height:0"></i><span data-i="key_gale">Gale-force edge now</span></span><span data-i="key_tap">Tap the map for conditions · tap a dot for your island</span></div>
 </section>
 
 <style>
@@ -136,7 +154,7 @@ grid-template-areas:
 .q{width:100%;font-size:16px;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--soft);min-height:48px}
 .sg{list-style:none;margin:0;padding:0;border-radius:14px;overflow:hidden;background:var(--soft)}
 .sg:empty{display:none}
-.sg button{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:left;padding:10px 14px;border:0;border-bottom:1px solid var(--line);background:none;cursor:pointer;min-height:44px;font-size:14.5px}
+.sg button{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:start;padding:10px 14px;border:0;border-bottom:1px solid var(--line);background:none;cursor:pointer;min-height:44px;font-size:14.5px}
 .sg button:hover{background:var(--line)}
 .ires h3{font-size:24px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 .verd{display:inline-block;padding:5px 12px;border-radius:999px;font-weight:800;font-size:13px;color:#fff;margin:8px 0 4px}
@@ -146,10 +164,10 @@ grid-template-areas:
 .near{font-size:13.5px;display:grid;gap:4px;margin-top:8px}.near div{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:6px}.near span{color:var(--mute)}
 .ghost{border:0;background:var(--soft);border-radius:999px;padding:9px 14px;font-weight:700;font-size:13.5px;cursor:pointer;min-height:40px}
 </style>
-<section class="t isl" aria-label="Check your island"><div><div class="k">Check your island</div>
+<section class="t isl" aria-label="Check your island"><div><div class="k" data-i="k_isl">Check your island</div>
  <input class="q" id="q" type="search" placeholder="Search island, e.g. Fonadhoo or ފޮނަދޫ" autocomplete="off" aria-label="Search island"></div>
  <ul class="sg" id="sg"></ul>
- <div class="ires" id="ires"><p class="sub" style="margin:0">Type an island name, or tap an island dot on the map, to see when Kaani is closest and how likely strong gusts, heavy rain and big waves are.</p></div>
+ <div class="ires" id="ires"><p class="sub" style="margin:0" data-i="isl_intro">Type an island name, or tap an island dot on the map, to see when Kaani is closest and how likely strong gusts, heavy rain and big waves are.</p></div>
 </section>
 
 <style>
@@ -161,21 +179,21 @@ grid-template-areas:
 .st.pk{background:var(--red);color:#fff}.st.pk .x,.st.pk .v small{color:rgba(255,255,255,.85)}.st.pk .m{background:rgba(255,255,255,.3)}
 @media(max-width:640px){.steps{grid-template-columns:minmax(0,1fr)}.st{display:grid;grid-template-columns:5em 7.2em minmax(0,1fr);align-items:center;gap:4px 10px}.st .v{font-size:17px}.st .m{display:none}}
 </style>
-<section class="t" style="grid-area:when;display:flex;flex-direction:column"><div class="k">What to expect, and when</div><div class="steps" id="steps" style="flex:1"></div><p class="sub" style="margin-top:10px">Sustained winds along and off the Maldives, km/h (IMD/MMS). Gusts can be 10–20 km/h higher.</p></section>
+<section class="t" style="grid-area:when;display:flex;flex-direction:column"><div class="k" data-i="k_when">What to expect, and when</div><div class="steps" id="steps" style="flex:1"></div><p class="sub" style="margin-top:10px" data-i="steps_note">Sustained winds along and off the Maldives, km/h (IMD/MMS). Gusts can be 10–20 km/h higher.</p></section>
 
 <style>
 .al{list-style:none;margin:0;padding:0;display:grid;gap:2px}
 .al li{display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}
-.al li:last-child{border:0}.al i{width:10px;height:10px;border-radius:50%}.al span{color:var(--mute);font-size:12.5px;white-space:nowrap;text-align:right}
+.al li:last-child{border:0}.al i{width:10px;height:10px;border-radius:50%}.al span{color:var(--mute);font-size:12.5px;white-space:nowrap;text-align:end}
 </style>
-<section class="t" style="grid-area:atl"><div class="k">Closest to the storm</div><ul class="al" id="al"></ul></section>
+<section class="t" style="grid-area:atl"><div class="k" data-i="k_atl">Closest to the storm</div><ul class="al" id="al"></ul></section>
 
 <style>
 .tide{position:relative;height:112px;margin-top:4px}.tide svg{position:absolute;inset:0;width:100%;height:100%}
 .mini{display:flex;gap:4px;flex-wrap:wrap}.mini button{border:0;background:var(--soft);border-radius:999px;padding:6px 10px;font-size:12px;font-weight:700;cursor:pointer;min-height:32px}.mini button[aria-pressed=true]{background:var(--ink);color:var(--tile)}
 </style>
-<section class="t" style="grid-area:tide"><div class="k">Tide during the crossing</div>
- <div class="mini" id="tdB"><button data-s="hulhule" aria-pressed="true">Malé</button><button data-s="gan" aria-pressed="false">Gan</button><button data-s="hanimaadhoo" aria-pressed="false">Hanimaadhoo</button></div>
+<section class="t" style="grid-area:tide"><div class="k" data-i="k_tide">Tide during the crossing</div>
+ <div class="mini" id="tdB"><button data-s="hulhule" aria-pressed="true" data-i="t_male">Malé</button><button data-s="gan" aria-pressed="false" data-i="t_gan">Gan</button><button data-s="hanimaadhoo" aria-pressed="false" data-i="t_han">Hanimaadhoo</button></div>
  <div class="tide"><svg id="tdS" role="img" aria-label="Tide prediction"></svg></div><p class="sub" id="tdT" style="margin-top:4px">–</p></section>
 
 <style>
@@ -184,9 +202,9 @@ grid-template-areas:
 .sos a b{font-size:clamp(16px,1.6vw,21px);font-weight:800;white-space:nowrap}.sos a span{font-size:12px;color:var(--mute)}
 .sos a.hot{background:var(--red);color:#fff}.sos a.hot span{color:rgba(255,255,255,.85)}
 </style>
-<section class="t" style="grid-area:sos"><div class="k">Emergency numbers</div><div class="sos">
- <a class="hot" href="tel:119"><b>119</b><span>Police</span></a><a class="hot" href="tel:191"><b>191</b><span>Coast Guard</span></a><a href="tel:118"><b>118</b><span>Fire &amp; rescue</span></a>
- <a href="tel:1417"><b>1417</b><span>Ambulance</span></a><a href="tel:3333456"><b>333 3456</b><span>NDMA</span></a><a href="tel:1516"><b>1516</b><span>HDC sandbags</span></a></div></section>
+<section class="t" style="grid-area:sos"><div class="k" data-i="k_sos">Emergency numbers</div><div class="sos">
+ <a class="hot" href="tel:119"><b>119</b><span data-i="sos_119">Police</span></a><a class="hot" href="tel:191"><b>191</b><span data-i="sos_191">Coast Guard</span></a><a href="tel:118"><b>118</b><span data-i="sos_118">Fire &amp; rescue</span></a>
+ <a href="tel:1417"><b>1417</b><span data-i="sos_1417">Ambulance</span></a><a href="tel:3333456"><b>333 3456</b><span data-i="sos_ndma">NDMA</span></a><a href="tel:1516"><b>1516</b><span data-i="sos_1516">HDC sandbags</span></a></div></section>
 
 <style>
 .todo .tabs{display:flex;gap:4px;margin-bottom:10px;flex-wrap:wrap}
@@ -195,14 +213,14 @@ grid-template-areas:
 .chk input{width:20px;height:20px;accent-color:var(--red);margin:0;flex:none}
 .chk input:checked+span{text-decoration:line-through;color:var(--mute)}
 </style>
-<section class="t todo" style="grid-area:todo"><div class="k">Your checklist <span id="ckN" style="margin-left:auto;font-weight:600"></span></div>
- <div class="tabs mini" id="tbs"><button data-g="0" aria-pressed="true">Before Thursday night</button><button data-g="1" aria-pressed="false">During the storm</button><button data-g="2" aria-pressed="false">Boats &amp; travel</button></div>
+<section class="t todo" style="grid-area:todo"><div class="k"><span data-i="k_chk">Your checklist</span> <span id="ckN" style="margin-inline-start:auto;font-weight:600"></span></div>
+ <div class="tabs mini" id="tbs"><button data-g="0" aria-pressed="true" data-i="g0">Before Thursday night</button><button data-g="1" aria-pressed="false" data-i="g1">During the storm</button><button data-g="2" aria-pressed="false" data-i="g2">Boats &amp; travel</button></div>
  <ul class="chk" id="chk"></ul></section>
 
-<section class="t" style="grid-area:mod"><div class="k">Forecast confidence</div>
- <p style="font-size:14px">Path: <b>fairly confident</b>. 82 model runs mostly cross between Laamu and Meemu.</p>
- <p style="font-size:14px;margin-top:6px">Strength: <b>less certain</b>. Official forecasts say 110–130 km/h at the crossing; some models are weaker. The Wind map follows the official forecast.</p>
- <p class="sub">MMS is the official authority. This page is a summary.</p><p style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap"><a class="lk" href="https://www.windy.com/?ecmwf,2.5,74,6">Live ECMWF model ↗</a><a class="lk" href="https://zoom.earth/storms/06b-2026/">Live satellite ↗</a></p></section>
+<section class="t" style="grid-area:mod"><div class="k" data-i="k_mod">Forecast confidence</div>
+ <p style="font-size:14px" data-i="mod1">Path: <b>fairly confident</b>. 82 model runs mostly cross between Laamu and Meemu.</p>
+ <p style="font-size:14px;margin-top:6px" data-i="mod2">Strength: <b>less certain</b>. Official forecasts say 110–130 km/h at the crossing; some models are weaker. The Wind map follows the official forecast.</p>
+ <p class="sub" data-i="mod3">MMS is the official authority. This page is a summary.</p><p style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap"><a class="lk" href="https://www.windy.com/?ecmwf,2.5,74,6" data-i="l_ec">Live ECMWF model ↗</a><a class="lk" href="https://zoom.earth/storms/06b-2026/" data-i="l_sat">Live satellite ↗</a></p></section>
 
 </main>
 
@@ -210,38 +228,55 @@ grid-template-areas:
 .lk{display:inline-block;background:var(--soft);border-radius:999px;padding:8px 12px;font-size:13px;font-weight:700;text-decoration:none;min-height:36px}
 .foot{max-width:1360px;margin:0 auto;padding:0 max(2.4vw,12px) 32px;font-size:12.5px;color:var(--mute)}
 .foot details{background:var(--tile);border-radius:var(--r);padding:14px 18px}.foot summary{cursor:pointer;font-weight:700;color:var(--ink);min-height:28px}
-.foot a{margin-right:12px;display:inline-block}
+.foot a{margin-inline-end:12px;display:inline-block}
 </style>
-<footer class="foot"><details><summary>Sources and live links</summary>
-<p style="margin:10px 0"><a href="https://www.meteorology.gov.mv">Maldives Meteorological Service</a><a href="https://rsmcnewdelhi.imd.gov.in">IMD RSMC New Delhi</a><a href="https://www.metoc.navy.mil/jtwc/products/io0626web.txt">JTWC warning</a><a href="https://zoom.earth/storms/">Zoom Earth</a><a href="https://www.windy.com/?ecmwf,2.5,74,6">Windy (live ECMWF model)</a></p>
-<p id="src">Live satellite: EUMETSAT EUMETView, Meteosat-9 Indian Ocean 10.8 µm infrared, © EUMETSAT, refreshed every 15 min. Live model map: Windy (ECMWF). IMD/RSMC New Delhi national bulletins and forecast track; JTWC TC 06B warnings and prognostic reasoning; MMS bulletins and Cyclone Preparedness Emergency Task Force; MMS WRF model (run 9 Dec 00 UTC); ECMWF open data ENS tracks, probabilities and waves (9 Dec 00 UTC, CC BY 4.0); NOAA GFS/GEFS (9 Dec 06 UTC); EUMETSAT Meteosat-9 IODC infrared; University of Hawaii Sea Level Center tides; MLSA and World Bank/Ministry of Environment GIS; island hazard ratings (Riyaz 2017); Census 2022. Map and model package by Amdhan and Eman. Rain, wave, probability and saved-satellite layers are snapshots from 9 Dec. Tracks, wind field and distances refresh hourly from JTWC; the live satellite refreshes every 15 minutes.</p>
+<footer class="foot"><details><summary data-i="f_sum">Sources and live links</summary>
+<p style="margin:10px 0"><a href="https://www.meteorology.gov.mv" data-i="f_mms">Maldives Meteorological Service</a><a href="https://rsmcnewdelhi.imd.gov.in" data-i="f_imd">IMD RSMC New Delhi</a><a href="https://www.metoc.navy.mil/jtwc/products/io0626web.txt" data-i="f_jt">JTWC warning</a><a href="https://zoom.earth/storms/" data-i="f_zoom">Zoom Earth</a><a href="https://www.windy.com/?ecmwf,2.5,74,6" data-i="f_windy">Windy (live ECMWF model)</a></p>
+<p id="src" data-i="f_src">Live satellite: EUMETSAT EUMETView, Meteosat-9 Indian Ocean 10.8 µm infrared, © EUMETSAT, refreshed every 15 min. Live model map: Windy (ECMWF). IMD/RSMC New Delhi national bulletins and forecast track; JTWC TC 06B warnings and prognostic reasoning; MMS bulletins and Cyclone Preparedness Emergency Task Force; MMS WRF model (run 9 Dec 00 UTC); ECMWF open data ENS tracks, probabilities and waves (9 Dec 00 UTC, CC BY 4.0); NOAA GFS/GEFS (9 Dec 06 UTC); EUMETSAT Meteosat-9 IODC infrared; University of Hawaii Sea Level Center tides; MLSA and World Bank/Ministry of Environment GIS; island hazard ratings (Riyaz 2017); Census 2022. Map and model package by Amdhan and Eman. Rain, wave, probability and saved-satellite layers are snapshots from 9 Dec. Tracks, wind field and distances refresh hourly from JTWC; the live satellite refreshes every 15 minutes.</p>
 <p id="stale" style="color:var(--red);font-weight:700;margin-top:6px"></p></details></footer>
 
 <script src="vendor/leaflet.min.js"></script>
 <script>
-const LIVE={"asof": "2026-12-10T18:55:00+05:00", "jtwc": {"warning": 10, "issued": "2026-12-10T20:00:00+05:00", "next": "2026-12-11T02:00:00+05:00", "obs": [{"t": "2026-12-06T23:00:00+05:00", "la": 4.9, "lo": 83.4, "kt": 25}, {"t": "2026-12-07T05:00:00+05:00", "la": 4.5, "lo": 83.2, "kt": 25}, {"t": "2026-12-07T11:00:00+05:00", "la": 4.1, "lo": 83.0, "kt": 25}, {"t": "2026-12-07T17:00:00+05:00", "la": 3.9, "lo": 82.9, "kt": 25}, {"t": "2026-12-07T23:00:00+05:00", "la": 3.8, "lo": 82.4, "kt": 25}, {"t": "2026-12-08T05:00:00+05:00", "la": 3.7, "lo": 81.8, "kt": 30}, {"t": "2026-12-08T11:00:00+05:00", "la": 3.6, "lo": 81.0, "kt": 35}, {"t": "2026-12-08T17:00:00+05:00", "la": 3.4, "lo": 80.4, "kt": 40}, {"t": "2026-12-08T23:00:00+05:00", "la": 3.4, "lo": 79.7, "kt": 40}, {"t": "2026-12-09T05:00:00+05:00", "la": 2.3, "lo": 79.1, "kt": 45}, {"t": "2026-12-09T11:00:00+05:00", "la": 1.7, "lo": 78.7, "kt": 45}, {"t": "2026-12-09T17:00:00+05:00", "la": 1.4, "lo": 78.1, "kt": 50}, {"t": "2026-12-09T23:00:00+05:00", "la": 1.4, "lo": 77.3, "kt": 55}, {"t": "2026-12-10T05:00:00+05:00", "la": 1.5, "lo": 76.5, "kt": 65}, {"t": "2026-12-10T11:00:00+05:00", "la": 1.5, "lo": 75.4, "kt": 65}], "now": {"t": "2026-12-10T17:00:00+05:00", "la": 1.5, "lo": 74.3, "kt": 60, "g": 75, "r34": [60, 40, 40, 60], "r50": [30, 20, 20, 30], "r64": [0, 0, 0, 0]}, "fc": [{"t": "2026-12-11T05:00:00+05:00", "la": 1.7, "lo": 72.6, "kt": 50, "g": 65, "r34": [50, 30, 30, 50], "r50": [20, 10, 0, 10], "r64": [0, 0, 0, 0]}, {"t": "2026-12-11T17:00:00+05:00", "la": 1.9, "lo": 71.0, "kt": 40, "g": 50, "r34": [40, 30, 20, 40], "r50": [0, 0, 0, 0], "r64": [0, 0, 0, 0]}, {"t": "2026-12-12T05:00:00+05:00", "la": 2.2, "lo": 69.5, "kt": 35, "g": 45, "r34": [30, 20, 20, 30], "r50": [0, 0, 0, 0], "r64": [0, 0, 0, 0]}, {"t": "2026-12-12T17:00:00+05:00", "la": 2.6, "lo": 68.0, "kt": 30, "g": 40, "r34": [0, 0, 0, 0], "r50": [0, 0, 0, 0], "r64": [0, 0, 0, 0]}]}, "imd": {"source": "IMD National Bulletin No. 23 (10 Dec, 11:00 MVT: 1.6°N 75.6°E, 370 km SE of Malé, 230 km ESE of Kadhdhoo, 105–115 km/h gusting 125); forecast track from No. 20", "obs": [{"t": "2026-12-07T11:00:00+05:00", "la": 4.2, "lo": 82.9, "cat": "Depression", "w": "45–55"}, {"t": "2026-12-07T23:00:00+05:00", "la": 3.8, "lo": 82.5, "cat": "Depression", "w": "45–55"}, {"t": "2026-12-08T08:00:00+05:00", "la": 3.3, "lo": 82.0, "cat": "Deep depression", "w": "50–60"}, {"t": "2026-12-08T11:00:00+05:00", "la": 3.3, "lo": 81.5, "cat": "Deep depression", "w": "50–60"}, {"t": "2026-12-08T17:00:00+05:00", "la": 3.3, "lo": 80.5, "cat": "Cyclonic storm", "w": "60–70"}, {"t": "2026-12-08T20:00:00+05:00", "la": 3.3, "lo": 80.1, "cat": "Cyclonic storm", "w": "60–70"}, {"t": "2026-12-08T23:00:00+05:00", "la": 3.2, "lo": 79.7, "cat": "Cyclonic storm", "w": "70–80"}, {"t": "2026-12-09T02:00:00+05:00", "la": 3.2, "lo": 79.4, "cat": "Cyclonic storm", "w": null}, {"t": "2026-12-09T08:00:00+05:00", "la": 2.8, "lo": 78.8, "cat": "Cyclonic storm", "w": "80–90"}, {"t": "2026-12-09T11:00:00+05:00", "la": 2.5, "lo": 78.6, "cat": "Cyclonic storm", "w": "85–95"}, {"t": "2026-12-09T14:00:00+05:00", "la": 2.3, "lo": 78.5, "cat": "Cyclonic storm", "w": "85–95"}, {"t": "2026-12-09T20:00:00+05:00", "la": 1.5, "lo": 77.8, "cat": "Severe cyclonic storm", "w": "90–100"}, {"t": "2026-12-09T23:00:00+05:00", "la": 1.3, "lo": 77.4, "cat": "Severe cyclonic storm", "w": "95–105"}, {"t": "2026-12-10T02:00:00+05:00", "la": 1.3, "lo": 77.1, "cat": "Severe cyclonic storm", "w": "95–105"}, {"t": "2026-12-10T05:00:00+05:00", "la": 1.5, "lo": 76.5, "cat": "Severe cyclonic storm", "w": "110–120"}, {"t": "2026-12-10T11:00:00+05:00", "la": 1.6, "lo": 75.6, "cat": "Severe cyclonic storm", "w": "105–115"}], "fc": [{"t": "2026-12-10T11:00:00+05:00", "la": 1.4, "lo": 75.9, "cat": "Severe cyclonic storm", "w": "105–115", "g": "125"}, {"t": "2026-12-10T17:00:00+05:00", "la": 1.6, "lo": 75.1, "cat": "Severe cyclonic storm", "w": "110–120", "g": "130"}, {"t": "2026-12-10T23:00:00+05:00", "la": 1.8, "lo": 74.2, "cat": "Severe cyclonic storm", "w": "110–120", "g": "130"}, {"t": "2026-12-11T11:00:00+05:00", "la": 2.0, "lo": 72.9, "cat": "Severe cyclonic storm", "w": "110–120", "g": "130"}, {"t": "2026-12-11T23:00:00+05:00", "la": 2.2, "lo": 71.4, "cat": "Severe cyclonic storm", "w": "90–100", "g": "110"}, {"t": "2026-12-12T11:00:00+05:00", "la": 2.5, "lo": 70.0, "cat": "Cyclonic storm", "w": "70–80", "g": "90"}, {"t": "2026-12-12T23:00:00+05:00", "la": 2.8, "lo": 68.5, "cat": "Cyclonic storm", "w": "60–70", "g": "80"}, {"t": "2026-12-13T11:00:00+05:00", "la": 3.0, "lo": 67.0, "cat": "Depression", "w": "40–50", "g": "60"}, {"t": "2026-12-13T23:00:00+05:00", "la": 3.0, "lo": 65.5, "cat": "Low-pressure area", "w": "25–35", "g": "45"}]}, "ui": {"headline": "Orange alert: Kaani's core nears Laamu tonight", "sub": "MMS orange alert since 16:26 and a state of national disaster is in force; a red alert is expected overnight. JTWC's 20:00 warning puts the centre near 1.6°N 73.9°E, about 50 km southeast of Kadhdhoo and moving west at about 20 km/h, so the core may reach Laamu late tonight, earlier than IMD's Friday morning-to-noon crossing. IMD gives 110–120 km/h gusting 130; JTWC about 110 km/h now, easing to about 95 by Friday morning. Stay indoors and away from the shore.", "target": "2026-12-11T02:00:00+05:00", "category": "Severe cyclonic storm", "wind": "110–120", "gust": "130", "surge": "1.5–2.5", "waves": "3–5", "dist": "~50 km SE of Laamu Kadhdhoo", "alert": {"level": "orange", "note": "MMS orange alert issued 16:26 Thu: landfall between Meemu and Laamu within 12 h, winds 65–75 mph gusting 80, waves 11–15 ft. Sea travel halted 17:00 Thu to 17:00 Fri. Red (within 6 h) is expected late Thursday night; the Sinamalé Bridge closes when red is issued."}, "steps": [{"when": "Thu evening", "wind": "80–90", "txt": "Gales, heavy rain and very high seas build over southern-central atolls"}, {"when": "Thu late night", "wind": "100–110", "txt": "Centre nears Laamu and the One and Half Degree Channel (JTWC timing)"}, {"when": "Fri 00–11", "wind": "110–120", "txt": "Core crosses Laamu–Meemu, surge 1.5–2.5 m", "peak": true}, {"when": "Fri pm", "wind": "80–90", "txt": "Moves away west and weakens"}, {"when": "Sat", "wind": "60–70", "txt": "Far to the west and weakening; seas slowly ease"}]}};
+const LIVE={"asof": "2026-12-10T18:55:00+05:00", "jtwc": {"warning": 10, "issued": "2026-12-10T20:00:00+05:00", "next": "2026-12-11T02:00:00+05:00", "obs": [{"t": "2026-12-06T23:00:00+05:00", "la": 4.9, "lo": 83.4, "kt": 25}, {"t": "2026-12-07T05:00:00+05:00", "la": 4.5, "lo": 83.2, "kt": 25}, {"t": "2026-12-07T11:00:00+05:00", "la": 4.1, "lo": 83.0, "kt": 25}, {"t": "2026-12-07T17:00:00+05:00", "la": 3.9, "lo": 82.9, "kt": 25}, {"t": "2026-12-07T23:00:00+05:00", "la": 3.8, "lo": 82.4, "kt": 25}, {"t": "2026-12-08T05:00:00+05:00", "la": 3.7, "lo": 81.8, "kt": 30}, {"t": "2026-12-08T11:00:00+05:00", "la": 3.6, "lo": 81.0, "kt": 35}, {"t": "2026-12-08T17:00:00+05:00", "la": 3.4, "lo": 80.4, "kt": 40}, {"t": "2026-12-08T23:00:00+05:00", "la": 3.4, "lo": 79.7, "kt": 40}, {"t": "2026-12-09T05:00:00+05:00", "la": 2.3, "lo": 79.1, "kt": 45}, {"t": "2026-12-09T11:00:00+05:00", "la": 1.7, "lo": 78.7, "kt": 45}, {"t": "2026-12-09T17:00:00+05:00", "la": 1.4, "lo": 78.1, "kt": 50}, {"t": "2026-12-09T23:00:00+05:00", "la": 1.4, "lo": 77.3, "kt": 55}, {"t": "2026-12-10T05:00:00+05:00", "la": 1.5, "lo": 76.5, "kt": 65}, {"t": "2026-12-10T11:00:00+05:00", "la": 1.5, "lo": 75.4, "kt": 65}], "now": {"t": "2026-12-10T17:00:00+05:00", "la": 1.5, "lo": 74.3, "kt": 60, "g": 75, "r34": [60, 40, 40, 60], "r50": [30, 20, 20, 30], "r64": [0, 0, 0, 0]}, "fc": [{"t": "2026-12-11T05:00:00+05:00", "la": 1.7, "lo": 72.6, "kt": 50, "g": 65, "r34": [50, 30, 30, 50], "r50": [20, 10, 0, 10], "r64": [0, 0, 0, 0]}, {"t": "2026-12-11T17:00:00+05:00", "la": 1.9, "lo": 71.0, "kt": 40, "g": 50, "r34": [40, 30, 20, 40], "r50": [0, 0, 0, 0], "r64": [0, 0, 0, 0]}, {"t": "2026-12-12T05:00:00+05:00", "la": 2.2, "lo": 69.5, "kt": 35, "g": 45, "r34": [30, 20, 20, 30], "r50": [0, 0, 0, 0], "r64": [0, 0, 0, 0]}, {"t": "2026-12-12T17:00:00+05:00", "la": 2.6, "lo": 68.0, "kt": 30, "g": 40, "r34": [0, 0, 0, 0], "r50": [0, 0, 0, 0], "r64": [0, 0, 0, 0]}]}, "imd": {"source": "IMD National Bulletin No. 23 (10 Dec, 11:00 MVT: 1.6°N 75.6°E, 370 km SE of Malé, 230 km ESE of Kadhdhoo, 105–115 km/h gusting 125); forecast track from No. 20", "obs": [{"t": "2026-12-07T11:00:00+05:00", "la": 4.2, "lo": 82.9, "cat": "Depression", "w": "45–55"}, {"t": "2026-12-07T23:00:00+05:00", "la": 3.8, "lo": 82.5, "cat": "Depression", "w": "45–55"}, {"t": "2026-12-08T08:00:00+05:00", "la": 3.3, "lo": 82.0, "cat": "Deep depression", "w": "50–60"}, {"t": "2026-12-08T11:00:00+05:00", "la": 3.3, "lo": 81.5, "cat": "Deep depression", "w": "50–60"}, {"t": "2026-12-08T17:00:00+05:00", "la": 3.3, "lo": 80.5, "cat": "Cyclonic storm", "w": "60–70"}, {"t": "2026-12-08T20:00:00+05:00", "la": 3.3, "lo": 80.1, "cat": "Cyclonic storm", "w": "60–70"}, {"t": "2026-12-08T23:00:00+05:00", "la": 3.2, "lo": 79.7, "cat": "Cyclonic storm", "w": "70–80"}, {"t": "2026-12-09T02:00:00+05:00", "la": 3.2, "lo": 79.4, "cat": "Cyclonic storm", "w": null}, {"t": "2026-12-09T08:00:00+05:00", "la": 2.8, "lo": 78.8, "cat": "Cyclonic storm", "w": "80–90"}, {"t": "2026-12-09T11:00:00+05:00", "la": 2.5, "lo": 78.6, "cat": "Cyclonic storm", "w": "85–95"}, {"t": "2026-12-09T14:00:00+05:00", "la": 2.3, "lo": 78.5, "cat": "Cyclonic storm", "w": "85–95"}, {"t": "2026-12-09T20:00:00+05:00", "la": 1.5, "lo": 77.8, "cat": "Severe cyclonic storm", "w": "90–100"}, {"t": "2026-12-09T23:00:00+05:00", "la": 1.3, "lo": 77.4, "cat": "Severe cyclonic storm", "w": "95–105"}, {"t": "2026-12-10T02:00:00+05:00", "la": 1.3, "lo": 77.1, "cat": "Severe cyclonic storm", "w": "95–105"}, {"t": "2026-12-10T05:00:00+05:00", "la": 1.5, "lo": 76.5, "cat": "Severe cyclonic storm", "w": "110–120"}, {"t": "2026-12-10T11:00:00+05:00", "la": 1.6, "lo": 75.6, "cat": "Severe cyclonic storm", "w": "105–115"}], "fc": [{"t": "2026-12-10T11:00:00+05:00", "la": 1.4, "lo": 75.9, "cat": "Severe cyclonic storm", "w": "105–115", "g": "125"}, {"t": "2026-12-10T17:00:00+05:00", "la": 1.6, "lo": 75.1, "cat": "Severe cyclonic storm", "w": "110–120", "g": "130"}, {"t": "2026-12-10T23:00:00+05:00", "la": 1.8, "lo": 74.2, "cat": "Severe cyclonic storm", "w": "110–120", "g": "130"}, {"t": "2026-12-11T11:00:00+05:00", "la": 2.0, "lo": 72.9, "cat": "Severe cyclonic storm", "w": "110–120", "g": "130"}, {"t": "2026-12-11T23:00:00+05:00", "la": 2.2, "lo": 71.4, "cat": "Severe cyclonic storm", "w": "90–100", "g": "110"}, {"t": "2026-12-12T11:00:00+05:00", "la": 2.5, "lo": 70.0, "cat": "Cyclonic storm", "w": "70–80", "g": "90"}, {"t": "2026-12-12T23:00:00+05:00", "la": 2.8, "lo": 68.5, "cat": "Cyclonic storm", "w": "60–70", "g": "80"}, {"t": "2026-12-13T11:00:00+05:00", "la": 3.0, "lo": 67.0, "cat": "Depression", "w": "40–50", "g": "60"}, {"t": "2026-12-13T23:00:00+05:00", "la": 3.0, "lo": 65.5, "cat": "Low-pressure area", "w": "25–35", "g": "45"}]}, "ui": {"headline": "Orange alert: Kaani's core nears Laamu tonight", "sub": "MMS orange alert since 16:26 and a state of national disaster is in force; a red alert is expected overnight. JTWC's 20:00 warning puts the centre near 1.6°N 73.9°E, about 50 km southeast of Kadhdhoo and moving west at about 20 km/h, so the core may reach Laamu late tonight, earlier than IMD's Friday morning-to-noon crossing. IMD gives 110–120 km/h gusting 130; JTWC about 110 km/h now, easing to about 95 by Friday morning. Stay indoors and away from the shore.", "target": "2026-12-11T02:00:00+05:00", "category": "Severe cyclonic storm", "wind": "110–120", "gust": "130", "surge": "1.5–2.5", "waves": "3–5", "dist": "~50 km SE of Laamu Kadhdhoo", "alert": {"level": "orange", "note": "MMS orange alert issued 16:26 Thu: landfall between Meemu and Laamu within 12 h, winds 65–75 mph gusting 80, waves 11–15 ft. Sea travel halted 17:00 Thu to 17:00 Fri. Red (within 6 h) is expected late Thursday night; the Sinamalé Bridge closes when red is issued."}, "steps": [{"when": "Thu evening", "wind": "80–90", "txt": "Gales, heavy rain and very high seas build over southern-central atolls"}, {"when": "Thu late night", "wind": "100–110", "txt": "Centre nears Laamu and the One and Half Degree Channel (JTWC timing)"}, {"when": "Fri 00–11", "wind": "110–120", "txt": "Core crosses Laamu–Meemu, surge 1.5–2.5 m", "peak": true}, {"when": "Fri pm", "wind": "80–90", "txt": "Moves away west and weakens"}, {"when": "Sat", "wind": "60–70", "txt": "Far to the west and weakening; seas slowly ease"}]}, "dv": {"src": "Orange alert: Kaani's core nears Laamu tonight", "headline": "އޮރެންޖް އެލާޓް: ކާނީގެ މެދުބައި މިރޭ ލާމުއާ ކައިރިވަނީ", "sub": "އެމްއެމްއެސް އިން 16:26 ގައި އޮރެންޖް އެލާޓް ނެރުނު، އަދި ގައުމީ ކާރިސާގެ ހާލަތެއް އިޢުލާނުކޮށްފައިވެއެވެ؛ މިރޭ ރަތް އެލާޓް ނެރެވިދާނެއެވެ. JTWC ގެ 20:00 ވޯނިންގައި ތޫފާނުގެ މެދުބައި ހުރީ 1.6°N 73.9°E ގައި، ކަޑެއްދޫއިން ދެކުނުއިރު ފަރާތަށް 50 km ހާ ދުރުގައި، ގަޑިއިރަކު 20 km ހާގައި ހުޅަނގަށް ހިނގަމުންނެވެ. އެހެންކަމުން ތޫފާނުގެ މެދުބައި މިރޭ ފަހުން ލާމުއަށް ވާސިލްވެދާނެއެވެ؛ އެއީ ހުކުރު ހެނދުނުން މެންދުރާ ހަމައަށް ފާއިތުވާނެ ކަމަށް IMD ވިދާޅުވާ ވަގުތަށްވުރެ ކުރިންނެވެ. IMD ގެ ލަފާގައި ވަނީ 110–120 km/h، ގަސްޓް 130؛ JTWC ގެ ލަފާގައި މިހާރު 110 km/h ހާ، ހުކުރު ހެނދުނު 95 ހާއަށް ދަށްވާނެއެވެ. ގޭތެރޭގައި ހުންނަވާ، ގަމާއި ދުރުގައި ހުންނަވާ.", "alert_note": "އެމްއެމްއެސް އިން ބުރާސްފަތި 16:26 ގައި ނެރުނު އޮރެންޖް އެލާޓް: 12 ގަޑިއިރުގެ ތެރޭގައި މީމުއާއި ލާމުގެ ދެމެދުން ތޫފާނު ފާއިތުވެދާނެ، ވައިގެ ބާރު 65–75 mph، ގަސްޓް 80، ރާޅު 11–15 ފޫޓް. ބުރާސްފަތި 17:00 އިން ހުކުރު 17:00 އަށް ކަނޑުދަތުރު ހުއްޓާލާފައި. ރަތް އެލާޓް (6 ގަޑިއިރުގެ ތެރޭގައި) ބުރާސްފަތި ރޭ ފަހުން ނެރެވިދާނެ؛ ރަތް އެލާޓް ނެރުމުން ސިނަމާލެ ބްރިޖް ބަންދުކުރާނެ.", "steps": [{"when": "ބުރާސްފަތި ހަވީރު", "txt": "ދެކުނު މެދު އަތޮޅުތަކުގައި ގަދަ ވައި، ގަދަ ވާރޯ އަދި ވަރަށް ބޮޑު ރާޅުތައް އުފެދޭނެ"}, {"when": "ބުރާސްފަތި ރޭ ފަހުން", "txt": "ތޫފާނުގެ މެދުބައި ލާމުއާއި ވަން އެންޑް ހާފް ޑިގްރީ ޗެނަލާ ކައިރިވާނެ (JTWC ގެ ވަގުތަށް)"}, {"when": "ހުކުރު 00–11", "txt": "ތޫފާނުގެ މެދުބައި ލާމު–މީމު ފާއިތުވާނެ، ސާރޖް 1.5–2.5 m"}, {"when": "ހުކުރު ހަވީރު", "txt": "ހުޅަނގަށް ދުރަށްގޮސް ބަލިވާނެ"}, {"when": "ހޮނިހިރު", "txt": "ހުޅަނގުން ދުރުގައި، ބަލިވަމުންދަނީ؛ ކަނޑު ލަސްލަހުން ހަމަޖެހޭނެ"}]}};
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const H=36e5,D=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],P=t=>Date.parse(t),pad=n=>String(n).padStart(2,'0');
-const mvt=ms=>{const x=new Date(ms+5*H);return D[x.getUTCDay()]+' '+x.getUTCDate()+' Dec, '+pad(x.getUTCHours())+':'+pad(x.getUTCMinutes())};
+const DVM=document.documentElement.dataset.lang==='dv',I=window.I18N||{};
+const T=(k,v)=>{let r=DVM&&I.j&&I.j[k]!==undefined?I.j[k]:k;if(v)for(const x in v)r=r.split('{'+x+'}').join(v[x]);return r};
+const H=36e5,D=DVM&&I.days?I.days:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],P=t=>Date.parse(t),pad=n=>String(n).padStart(2,'0');
+const trDist=s=>{const m=/^~(\d+) km ([NESW]+) of (.+)$/.exec(s||'');if(!DVM||!m||!I.dir||!I.dir[m[2]])return s;return T(m[3])+' އިން ~'+m[1]+' km '+I.dir[m[2]]+' ފަރާތުގައި'};
+const mvt=ms=>{const x=new Date(ms+5*H);return D[x.getUTCDay()]+' '+x.getUTCDate()+' '+T('Dec')+(DVM?'، ':', ')+pad(x.getUTCHours())+':'+pad(x.getUTCMinutes())};
 const mvtS=ms=>{const x=new Date(ms+5*H);return D[x.getUTCDay()]+' '+pad(x.getUTCHours())+':'+pad(x.getUTCMinutes())};
 const kmh=kt=>Math.round(kt*1.852/5)*5;
 const dist=(a,b,c,d)=>Math.hypot((d-b)*111.32*Math.cos((a+c)/2*Math.PI/180),(c-a)*110.6);
 const U=LIVE.ui,J=LIVE.jtwc;
 
+/* === language === */
+{const b=$('#lang');b.textContent=DVM?'English':'ދިވެހި';b.lang=DVM?'en':'dv';b.onclick=()=>{const n=DVM?'en':'dv';try{localStorage.setItem('kaani-lang',n)}catch(e){}const u=new URL(location.href);u.searchParams.set('lang',n);location.replace(u.toString())}}
+if(DVM&&I.s){const S=I.s;$$('[data-i]').forEach(e=>{const v=S[e.dataset.i];if(v!==undefined)e.innerHTML=v});$('#q').placeholder=S.q_ph;$('#q').setAttribute('aria-label',S.q_al);document.title=S.title;
+ $$('#alv div').forEach(d=>{const x=I.al[d.dataset.l];if(x){d.firstChild.nodeValue=x[0];d.querySelector('span').textContent=x[1]}})}
+
+/* === Dhivehi: keep numbers, units and Latin acronyms in reading order inside right-to-left text === */
+if(DVM){const RX=/[A-Za-z0-9(°~+−–][A-Za-z0-9°~+−–.,:\/%()&'’\- ]*[A-Za-z0-9°%)]|[A-Za-z0-9]/g;let busy=false;
+ const fix=n=>{if(n.nodeType===3){const v=n.nodeValue;if(v.indexOf('⁦')<0&&/[A-Za-z0-9]/.test(v)&&!(n.parentNode&&n.parentNode.closest&&n.parentNode.closest('svg,script,style,textarea'))){const r=v.replace(RX,m=>'⁦'+m+'⁩');if(r!==v)n.nodeValue=r}}else if(n.nodeType===1&&!/^(SCRIPT|STYLE|SVG|TEXTAREA|INPUT)$/i.test(n.tagName)){for(let c=n.firstChild;c;c=c.nextSibling)fix(c)}};
+ const mo=new MutationObserver(ms=>{if(busy)return;busy=true;ms.forEach(m=>{if(m.type==='characterData')fix(m.target);else m.addedNodes.forEach(fix)});mo.takeRecords();busy=false});
+ mo.observe(document.body,{childList:true,subtree:true,characterData:true});
+ const css=document.createElement('style');css.textContent='html[data-lang=dv] .st{grid-template-columns:6.5em 7.4em minmax(0,1fr)}@media(min-width:641px){html[data-lang=dv] .st{grid-template-columns:none}}';document.head.appendChild(css);
+ window.__fixBidi=()=>fix(document.body)}
+
 /* === summary tiles === */
-$('#asof').textContent='Updated '+mvt(P(LIVE.asof));
-$('#cat').textContent=U.category;$('#headline').textContent=U.headline;$('#subline').textContent=U.sub;
-$('#sWind').innerHTML=esc(U.wind)+'<small>km/h</small>';$('#sGust').textContent='Gusts up to '+U.gust+' km/h · '+U.dist;
-$('#sSurge').innerHTML=esc(U.surge)+'<small>m</small>';$('#sWaves').textContent='Waves '+U.waves+' m near islands · worst on eastern reef edges';
-$$('#alv div').forEach(d=>d.classList.toggle('on',d.dataset.l===U.alert.level));$('#alNote').textContent=U.alert.note;
+$('#asof').textContent=T('Updated')+' '+mvt(P(LIVE.asof));
+const NV=DVM&&LIVE.dv&&LIVE.dv.src===U.headline?LIVE.dv:null,NU=NV||{};
+$('#cat').textContent=T(U.category);$('#headline').textContent=NU.headline||U.headline;$('#subline').textContent=(NU.sub||U.sub)+(DVM&&!NV?' '+T('(English summary; the Dhivehi summary is being updated.)'):'');
+$('#sWind').innerHTML=esc(U.wind)+'<small>km/h</small>';$('#sGust').textContent=T('Gusts up to {g} km/h · {d}',{g:U.gust,d:trDist(U.dist)});
+$('#sSurge').innerHTML=esc(U.surge)+'<small>m</small>';$('#sWaves').textContent=T('Waves {w} m near islands · worst on eastern reef edges',{w:U.waves});
+$$('#alv div').forEach(d=>d.classList.toggle('on',d.dataset.l===U.alert.level));$('#alNote').textContent=NU.alert_note||U.alert.note;
 const mx=Math.max(...U.steps.map(s=>+String(s.wind).split('–').pop()));
-$('#steps').innerHTML=U.steps.map(s=>{const hi=+String(s.wind).split('–').pop();return `<div class="st${s.peak?' pk':''}"><div class="w">${esc(s.when)}</div><div class="v">${esc(s.wind)} <small>km/h</small></div><div class="m"><i style="width:${hi/140*100}%;background:${s.peak?'#fff':hi>=89?'var(--org)':'var(--yel)'}"></i></div><div class="x">${esc(s.txt)}</div></div>`}).join('');
+$('#steps').innerHTML=U.steps.map((s,si)=>{const ns=(NV&&NV.steps&&NV.steps[si])||{};const hi=+String(s.wind).split('–').pop();return `<div class="st${s.peak?' pk':''}"><div class="w">${esc(ns.when||s.when)}</div><div class="v">${esc(s.wind)} <small>km/h</small></div><div class="m"><i style="width:${hi/140*100}%;background:${s.peak?'#fff':hi>=89?'var(--org)':'var(--yel)'}"></i></div><div class="x">${esc(ns.txt||s.txt)}</div></div>`}).join('');
 const target=P(U.target),asof=P(LIVE.asof);
-function tick(){const d=target-Date.now();if(d>0){const h=Math.floor(d/H),m=Math.floor(d%H/6e4);$('#cd').textContent=`${h}h ${pad(m)}m`}else{$('#cd').textContent=d>-8*H?'Now':'Passed';$('#cdl').textContent=d>-8*H?'the core is crossing the atolls':'the storm has crossed'}
- const age=(Date.now()-asof)/H;$('#stale').textContent=age>6?`This page's data is ${Math.round(age)} hours old — check MMS for the newest bulletin.`:''}
-tick();setInterval(tick,30000);
+function tick(){const d=target-Date.now();if(d>0){const h=Math.floor(d/H),m=Math.floor(d%H/6e4);$('#cd').textContent=`${h}h ${pad(m)}m`}else{$('#cd').textContent=d>-8*H?T('Now'):T('Passed');$('#cdl').textContent=d>-8*H?T('the core is crossing the atolls'):T('the storm has crossed')}
+ const age=(Date.now()-asof)/H;$('#stale').textContent=age>6?T("This page's data is {h} hours old — check MMS for the newest bulletin.",{h:Math.round(age)}):''}
+tick();setInterval(tick,30000);if(DVM&&window.__fixBidi)window.__fixBidi();
 
 /* === tracks === */
 const TRACK=[...J.obs.map(o=>({t:P(o.t),la:o.la,lo:o.lo,kt:o.kt})),...J.fc.map(o=>({t:P(o.t),la:o.la,lo:o.lo,kt:o.kt}))];
@@ -264,13 +299,13 @@ const ZN=[['Outside gale zone','#8fa3aa'],['Gale-force winds','#e8b70b'],['Storm
 
 /* === closest atolls === */
 const ATOLLS=[["Haa Alifu",6.95,72.95],["Haa Dhaalu",6.6,73.05],["Shaviyani",6.22,73.25],["Noonu",5.85,73.35],["Raa",5.55,72.95],["Baa",5.15,73.0],["Lhaviyani",5.35,73.55],["Kaafu · Malé",4.3,73.5],["Alifu Alifu",4.2,72.85],["Alifu Dhaalu",3.65,72.8],["Vaavu",3.42,73.6],["Faafu",3.2,72.95],["Meemu",2.95,73.55],["Dhaalu",2.85,72.9],["Thaa",2.38,73.1],["Laamu",1.95,73.45],["Gaafu Alifu",0.6,73.35],["Gaafu Dhaalu",0.3,73.15],["Fuvahmulah",-0.3,73.42],["Addu",-0.65,73.15]];
-$('#al').innerHTML=ATOLLS.map(a=>[a,closest(a[1],a[2])]).sort((x,y)=>x[1].d-y[1].d).slice(0,7).map(([a,b])=>`<li><i style="background:${ZN[b.z][1]}"></i><b style="font-weight:600">${a[0]}</b><span>${b.d<20?'overhead':Math.round(b.d/5)*5+' km'} · ${mvtS(b.t)}</span></li>`).join('');
+$('#al').innerHTML=ATOLLS.map(a=>[a,closest(a[1],a[2])]).sort((x,y)=>x[1].d-y[1].d).slice(0,7).map(([a,b])=>`<li><i style="background:${ZN[b.z][1]}"></i><b style="font-weight:600">${esc(T(a[0]))}</b><span>${b.d<20?T('overhead'):Math.round(b.d/5)*5+' km'} · ${mvtS(b.t)}</span></li>`).join('');
 
 /* === checklist === */
 const CK=[["Store 12 litres of water per person for 3 days","Food, medicines, torch, power bank","Sandbags at doors in flood-prone areas","Tie down or bring in loose objects","Charge phones; save the numbers on this page"],["Stay indoors, away from windows","Don't go to the beach or harbour to watch waves","Evacuate if your council or NDMA says so","Check on older neighbours and people with disabilities"],["All boats stay in harbour; no fishing until 14 Dec","Diving, water sports and excursions are suspended","Check flights — Velana airport is on emergency footing","Safari boats: move to safe anchorage when advised"]];
 let ck={};try{ck=JSON.parse(localStorage.getItem('kaani-ck')||'{}')}catch(e){}
 let grp=Date.now()>=Date.parse('2026-12-10T20:00:00+05:00')?1:0;
-function renderCk(){$('#chk').innerHTML=CK[grp].map((t,i)=>{const id=grp+'-'+i;return `<li><label><input type="checkbox" data-id="${id}" ${ck[id]?'checked':''}><span>${esc(t)}</span></label></li>`}).join('');const all=CK.flat().length,done=Object.values(ck).filter(Boolean).length;$('#ckN').textContent=`${done}/${all} done`}
+function renderCk(){$('#chk').innerHTML=CK[grp].map((t,i)=>{const id=grp+'-'+i;return `<li><label><input type="checkbox" data-id="${id}" ${ck[id]?'checked':''}><span>${esc(T(t))}</span></label></li>`}).join('');const all=CK.flat().length,done=Object.values(ck).filter(Boolean).length;$('#ckN').textContent=T('{n}/{m} done',{n:done,m:all})}
 $('#chk').onchange=e=>{const c=e.target;ck[c.dataset.id]=c.checked;try{localStorage.setItem('kaani-ck',JSON.stringify(ck))}catch(er){}renderCk()};
 $('#tbs').onclick=e=>{const b=e.target.closest('button');if(!b)return;grp=+b.dataset.g;$$('#tbs button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderCk()};$$('#tbs button').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.g===grp));renderCk();
 
@@ -279,9 +314,9 @@ const RAMP={wind:{u:'Wind, km/h · official forecast',s:[[0,[160,200,220,0]],[35
  rain:{u:'Rain, mm in 3 h · MMS model run Wed 05:00',s:[[0,[120,170,230,0]],[1,[130,190,240,.35]],[5,[60,130,220,.6]],[15,[30,70,190,.75]],[30,[120,40,170,.82]],[60,[200,30,120,.9]]],t:[0,5,15,30,60]},
  wave:{u:'Wave height, m · ECMWF run Wed 05:00',s:[[0,[120,190,210,0]],[1,[140,200,215,.3]],[2,[110,175,210,.5]],[3,[250,210,110,.65]],[4,[240,140,50,.75]],[6,[210,40,40,.82]],[8,[120,20,90,.88]]],t:[0,2,4,6,8]}};
 function col(r,v){const s=r.s;if(!(v===v))return[0,0,0,0];if(v<=s[0][0])return s[0][1];for(let i=1;i<s.length;i++)if(v<=s[i][0]){const[a,ca]=s[i-1],[b,cb]=s[i],f=(v-a)/(b-a);return ca.map((c,k)=>c+(cb[k]-c)*f)}return s[s.length-1][1]}
-function legend(f,extra){const L_=$('#leg');if(f==='sat'){L_.hidden=false;L_.innerHTML='<b>Satellite infrared</b><br><span style="color:var(--mute)">Bright = storm cloud · Meteosat-9 © EUMETSAT</span>'+(extra||'');return}
- if(f==='hit'){L_.hidden=false;L_.innerHTML='<b>Chance the centre passes within 100 km</b><br><span style="color:var(--mute)">Darker purple = more likely · 82 model runs</span>';return}
- const r=RAMP[f],m=r.s[r.s.length-1][0];L_.hidden=false;L_.innerHTML=`<b>${r.u}</b><div class="b">${Array.from({length:20},(_,i)=>{const c=col(r,i/19*m);return `<i style="background:rgba(${c[0]|0},${c[1]|0},${c[2]|0},${Math.max(c[3],.12)})"></i>`}).join('')}</div><div class="tk">${r.t.map(v=>`<span>${v}</span>`).join('')}</div>${f==='wind'?`<div style="color:var(--mute);margin-top:3px">From JTWC warning ${J.warning} · refreshed with each new warning</div>`:'<div style="color:var(--mute);margin-top:3px">Model snapshot, not updated</div>'}${extra||''}`}
+function legend(f,extra){const L_=$('#leg');if(f==='sat'){L_.hidden=false;L_.innerHTML='<b>'+T('Satellite infrared')+'</b><br><span style="color:var(--mute)">'+T('Bright = storm cloud · Meteosat-9 © EUMETSAT')+'</span>'+(extra||'');return}
+ if(f==='hit'){L_.hidden=false;L_.innerHTML='<b>'+T('Chance the centre passes within 100 km')+'</b><br><span style="color:var(--mute)">'+T('Darker purple = more likely · 82 model runs')+'</span>';return}
+ const r=RAMP[f],m=r.s[r.s.length-1][0];L_.hidden=false;L_.innerHTML=`<b>${T(r.u)}</b><div class="b">${Array.from({length:20},(_,i)=>{const c=col(r,i/19*m);return `<i style="background:rgba(${c[0]|0},${c[1]|0},${c[2]|0},${Math.max(c[3],.12)})"></i>`}).join('')}</div><div class="tk">${r.t.map(v=>`<span>${v}</span>`).join('')}</div>${f==='wind'?`<div style="color:var(--mute);margin-top:3px">${T('From JTWC warning {n} · refreshed with each new warning',{n:J.warning})}</div>`:`<div style="color:var(--mute);margin-top:3px">${T('Model snapshot, not updated')}</div>`}${extra||''}`}
 
 /* === map === */
 const map=L.map('lmap',{preferCanvas:true,zoomSnap:.25,minZoom:4,maxZoom:11,attributionControl:false,zoomControl:false}).fitBounds(innerWidth<640?[[0.3,71.7],[4.6,78.8]]:[[-1,70.6],[6.4,80.2]]);
@@ -290,7 +325,7 @@ L.control.zoom({position:'bottomright'}).addTo(map);
 ['field','prob'].forEach(p=>map.getPane(p).style.pointerEvents='none');[['sw34',.28],['sw50',.36],['sw64',.46]].forEach(([p,o])=>map.getPane(p).style.opacity=o);
 const R={};['sw34','sw50','sw64'].forEach(p=>R[p]=L.svg({pane:p}));
 const G={},DATA={};const files=['atolls','islands','reefs','lagoons','inhabited','models','tide','hospitals','schools'];let n=0;
-Promise.all(files.map(f=>fetch('data/'+f+'.json').then(r=>{if(!r.ok)throw Error(f);return r.json()}).then(j=>{DATA[f]=j;$('#load').textContent=`Loading map ${++n}/${files.length}`}))).then(build).catch(e=>$('#load').textContent='Map data unavailable');
+Promise.all(files.map(f=>fetch('data/'+f+'.json').then(r=>{if(!r.ok)throw Error(f);return r.json()}).then(j=>{DATA[f]=j;$('#load').textContent=T('Loading map {n}/{t}',{n:++n,t:files.length})}))).then(build).catch(e=>$('#load').textContent=T('Map data unavailable'));
 const blank='data:image/gif;base64,R0lGODlhAQABAAAAACw=';
 function build(){
  const dk=document.documentElement.dataset.theme==='dark'||(document.documentElement.dataset.theme!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches);
@@ -299,7 +334,7 @@ function build(){
  L.geoJSON(DATA.reefs,{pane:'base',interactive:false,style:{color:C.reef,weight:.6,fillColor:C.reef,fillOpacity:.7}}).addTo(map);
  L.geoJSON(DATA.islands,{pane:'base',interactive:false,style:{color:'#b89a52',weight:.4,fillColor:C.land,fillOpacity:1}}).addTo(map);
  L.polygon([[7.6,79.85],[6.9,79.9],[6.3,80.05],[6.02,80.2],[5.92,80.6],[6.12,81.1],[6.45,81.6],[7.0,81.85],[7.6,81.95]],{pane:'base',interactive:false,color:'#a8946a',weight:1,fillColor:C.land,fillOpacity:1}).addTo(map);
- G.atl=L.layerGroup(DATA.atolls.features.filter(f=>!/Mal/.test(f.properties.Name)).map(f=>L.marker(L.geoJSON(f).getBounds().getCenter(),{interactive:false,keyboard:false,icon:L.divIcon({className:'',html:'',iconSize:[0,0]})}).bindTooltip(f.properties.Name.replace(' Atoll',''),{permanent:true,direction:'left',className:'atl',offset:[-12,0]})));
+ G.atl=L.layerGroup(DATA.atolls.features.filter(f=>!/Mal/.test(f.properties.Name)).map(f=>L.marker(L.geoJSON(f).getBounds().getCenter(),{interactive:false,keyboard:false,icon:L.divIcon({className:'',html:'',iconSize:[0,0]})}).bindTooltip(DVM&&f.properties.name_dv?f.properties.name_dv:f.properties.Name.replace(' Atoll',''),{permanent:true,direction:'left',className:'atl',offset:[-12,0]})));
  const az=()=>map.getZoom()>=6.6?G.atl.addTo(map):G.atl.remove();map.on('zoomend',az);az();
  G.field=L.imageOverlay(blank,[[0,0],[1,1]],{pane:'field',interactive:false}).addTo(map);
  G.prob=L.imageOverlay('ens_strike.png',DATA.models.bounds,{pane:'prob',interactive:false,opacity:.75});
@@ -308,16 +343,16 @@ function build(){
  const I=LIVE.imd;
  L.polyline(I.obs.map(o=>[o.la,o.lo]),{pane:'tracks',color:'#2b55b0',weight:3,opacity:.7}).addTo(map);
  L.polyline([I.obs[I.obs.length-1],...I.fc].map(o=>[o.la,o.lo]),{pane:'tracks',color:'#2b55b0',weight:3,dashArray:'8 6'}).addTo(map);
- I.fc.forEach(o=>L.circleMarker([o.la,o.lo],{pane:'tracks',radius:4.5,color:'#fff',weight:1.5,fillColor:'#2b55b0',fillOpacity:1}).bindTooltip(`<b>IMD</b> ${esc(mvt(P(o.t)))}<br>${esc(o.cat)}, ${esc(o.w)} km/h`,{className:'tip'}).addTo(map));
+ I.fc.forEach(o=>L.circleMarker([o.la,o.lo],{pane:'tracks',radius:4.5,color:'#fff',weight:1.5,fillColor:'#2b55b0',fillOpacity:1}).bindTooltip(`<b>IMD</b> ${esc(mvt(P(o.t)))}<br>${esc(T(o.cat))}, ${esc(o.w)} km/h`,{className:'tip'}).addTo(map));
  L.polyline(J.obs.map(o=>[o.la,o.lo]),{pane:'tracks',color:'#444',weight:3,opacity:.7}).addTo(map);
  L.polyline([NOWP,...J.fc].map(o=>[o.la,o.lo]),{pane:'tracks',color:'#e0321f',weight:3,dashArray:'8 6'}).addTo(map);
- J.fc.forEach(o=>L.circleMarker([o.la,o.lo],{pane:'tracks',radius:5,color:'#fff',weight:1.5,fillColor:'#e0321f',fillOpacity:1}).bindTooltip(`<b>JTWC</b> ${esc(mvt(P(o.t)))}<br>${kmh(o.kt)} km/h, gusts ${kmh(o.g)}`,{className:'tip'}).addTo(map));
+ J.fc.forEach(o=>L.circleMarker([o.la,o.lo],{pane:'tracks',radius:5,color:'#fff',weight:1.5,fillColor:'#e0321f',fillOpacity:1}).bindTooltip(`<b>JTWC</b> ${esc(mvt(P(o.t)))}<br>${T('{k} km/h, gusts {g}',{k:kmh(o.kt),g:kmh(o.g)})}`,{className:'tip'}).addTo(map));
  G.storm=L.marker([0,0],{pane:'storm',interactive:false,icon:L.divIcon({className:'',iconSize:[40,40],iconAnchor:[20,20],html:'<svg width="40" height="40" viewBox="-20 -20 40 40"><circle r="18" fill="#e0321f" opacity=".25"/><path d="M0-12C7-12 12-5 11 2M0 12C-7 12-12 5-11-2" stroke="#7a110c" stroke-width="3.6" fill="none" stroke-linecap="round"/><circle r="4" fill="#7a110c"/></svg>'})}).addTo(map);
  G.ring=L.layerGroup().addTo(map);
  ISL=DATA.inhabited.features.map((f,i)=>({i,p:f.properties,la:f.geometry.coordinates[1],lo:f.geometry.coordinates[0]}));
- ISL.forEach(o=>{const s=o.p.strike??0;L.circleMarker([o.la,o.lo],{pane:'isl',radius:4,color:'#fff',weight:1,fillColor:s>=60?'#e0321f':s>=30?'#ef7d14':s>=10?'#e8b70b':'#6f8790',fillOpacity:1}).bindTooltip(esc(o.p.name),{className:'tip'}).on('click',ev=>{L.DomEvent.stopPropagation(ev);pick(o.i,true)}).addTo(map)});
+ ISL.forEach(o=>{const s=o.p.strike??0;L.circleMarker([o.la,o.lo],{pane:'isl',radius:4,color:'#fff',weight:1,fillColor:s>=60?'#e0321f':s>=30?'#ef7d14':s>=10?'#e8b70b':'#6f8790',fillOpacity:1}).bindTooltip(esc(DVM&&o.p.name_dv?o.p.name_dv:o.p.name),{className:'tip'}).on('click',ev=>{L.DomEvent.stopPropagation(ev);pick(o.i,true)}).addTo(map)});
  islInit();tideInit();
- Promise.all([fetch('wrf/wrf.json').then(r=>r.json()),fetch('wave/wave.json').then(r=>r.json())]).then(([w,v])=>{WX.wrf=w;WX.wave=v;WX.wg=grid(w.bounds,w.width,w.height);WX.vg=grid(v.bounds,v.width,v.height);$('#load').hidden=true;timeInit()}).catch(()=>$('#load').textContent='Model maps unavailable');
+ Promise.all([fetch('wrf/wrf.json').then(r=>r.json()),fetch('wave/wave.json').then(r=>r.json())]).then(([w,v])=>{WX.wrf=w;WX.wave=v;WX.wg=grid(w.bounds,w.width,w.height);WX.vg=grid(v.bounds,v.width,v.height);$('#load').hidden=true;timeInit()}).catch(()=>$('#load').textContent=T('Model maps unavailable'));
  map.on('click',e=>readout(e.latlng,true));map.on('mousemove',e=>{if(!pin)readout(e.latlng,false)});map.on('mouseout',()=>{if(!pin)$('#ro').hidden=true});
 }
 
@@ -336,9 +371,9 @@ const wI=t=>Math.round((t-W0)/(3*H));
 function timeInit(){const r=$('#tR'),n=(T1-T0)/H;r.max=n;r.value=Math.max(0,Math.min(n,Math.round((Date.now()-T0)/H)));
  $('#tK').innerHTML=[9,10,11,12,13].map(d=>{const ms=P(`2026-12-${pad(d)}T00:00:00+05:00`);return ms<T0||ms>T1?'':`<span style="left:${(ms-T0)/(T1-T0)*100}%">${D[new Date(ms+5*H).getUTCDay()]} ${d}</span>`}).join('');
  r.oninput=()=>setT(T0+r.value*H);setT(T0+r.value*H)}
-async function setT(t){cur=t;const d=t-Date.now(),now=Math.abs(d)<1.5*H;$('#tL').textContent=mvt(t);const p_=$('#tP');p_.className='pill'+(now?' now':d<0?' past':'');p_.textContent=now?'Now':d<0?'Past':'Forecast';
+async function setT(t){cur=t;const d=t-Date.now(),now=Math.abs(d)<1.5*H;$('#tL').textContent=mvt(t);const p_=$('#tP');p_.className='pill'+(now?' now':d<0?' past':'');p_.textContent=now?T('Now'):d<0?T('Past'):T('Forecast');
  const p=posAt(t);G.storm.setOpacity(p?1:0);if(p)G.storm.setLatLng([p.la,p.lo]);
- $('#tS').textContent=p?`Storm ${Math.round(dist(p.la,p.lo,4.175,73.51))} km from Malé · JTWC ${kmh(p.kt)} km/h`:'';
+ $('#tS').textContent=p?T('Storm {d} km from Malé · JTWC {k} km/h',{d:Math.round(dist(p.la,p.lo,4.175,73.51)),k:kmh(p.kt)}):'';
  G.ring.clearLayers();const r=radiiAt(t);if(r&&p)[['r34','#b08900'],['r64','#e0321f']].forEach(([k,c])=>{const m=Math.max(...r[k]);if(m>.5)G.ring.addLayer(L.circle([p.la,p.lo],{pane:'storm',interactive:false,radius:m*1852,color:c,weight:1.5,fill:false,dashArray:'4 4'}))});
  await draw();if(pin)readout(pin,true)}
 const LV={url:'https://view.eumetsat.int/geoserver/wms',lyr:'msg_iodc:ir108',lag:40*6e4,step:15*6e4,ok:null,err:0,loaded:0};
@@ -350,11 +385,11 @@ function lvLayer(){if(!G.live){G.live=L.tileLayer.wms(LV.url,{layers:LV.lyr,form
 async function draw(){const t=cur;G.prob.remove();
  const live=field==='live';$('#wnd').hidden=!live;$('.tl').hidden=live;if(field!=='sat'&&G.live&&map.hasLayer(G.live))G.live.remove();
  if(live){const f=$('#wf');if(!f.getAttribute('src'))f.src=WINDY;G.field.setOpacity(0);$('#leg').hidden=true;$('#ro').hidden=true;return}
- if(field==='sat'&&LV.ok!==false){const r=lvTime(t),Ly=lvLayer();G.field.setOpacity(0);Ly.setParams({TIME:new Date(r.t).toISOString()});if(!map.hasLayer(Ly))Ly.addTo(map);legend('sat',`<div>${r.late?'Latest image':'Image'}: <b>${esc(mvtS(r.t))}</b> MVT · live, new image every 15 min</div>`);return}
+ if(field==='sat'&&LV.ok!==false){const r=lvTime(t),Ly=lvLayer();G.field.setOpacity(0);Ly.setParams({TIME:new Date(r.t).toISOString()});if(!map.hasLayer(Ly))Ly.addTo(map);legend('sat',`<div>${T('{l}: <b>{t}</b> MVT · live, new image every 15 min',{l:r.late?T('Latest image'):T('Image'),t:esc(mvtS(r.t))})}</div>`);return}
  if(field==='hit'){G.field.setOpacity(0);G.prob.addTo(map);legend('hit');return}
- if(field==='sat'){const fr=DATA.models.sat.frames;let i=Math.round((t-T0)/H);const late=i>=fr.length;i=Math.max(0,Math.min(fr.length-1,i));G.field.setBounds(L.latLngBounds(DATA.models.sat.bounds));G.field.setUrl(fr[i][0]);G.field.setOpacity(.85);legend('sat',`<div style="color:var(--red);font-weight:700">Live feed unavailable · showing saved images${late?' · latest: '+esc(fr[fr.length-1][1]):''}</div>`);return}
- if(field==='wind'){legend('wind');if(t<KEY[0].t||t>KEY[KEY.length-1].t){G.field.setOpacity(0);legend('wind',`<div style="color:var(--red);font-weight:700">Forecast covers ${esc(mvtS(KEY[0].t))} to ${esc(mvtS(KEY[KEY.length-1].t))}</div>`);return}G.field.setBounds(L.latLngBounds(OG.b));G.field.setUrl(paint(windGrid(t),OG,RAMP.wind));G.field.setOpacity(1);return}
- const i=wI(t);if(i<0||i>40){G.field.setOpacity(0);legend(field,'<div style="color:var(--red);font-weight:700">Model starts Wed 05:00</div>');return}
+ if(field==='sat'){const fr=DATA.models.sat.frames;let i=Math.round((t-T0)/H);const late=i>=fr.length;i=Math.max(0,Math.min(fr.length-1,i));G.field.setBounds(L.latLngBounds(DATA.models.sat.bounds));G.field.setUrl(fr[i][0]);G.field.setOpacity(.85);legend('sat',`<div style="color:var(--red);font-weight:700">${T('Live feed unavailable · showing saved images')}${late?T(' · latest: ')+esc(fr[fr.length-1][1]):''}</div>`);return}
+ if(field==='wind'){legend('wind');if(t<KEY[0].t||t>KEY[KEY.length-1].t){G.field.setOpacity(0);legend('wind',`<div style="color:var(--red);font-weight:700">${T('Forecast covers {a} to {b}',{a:esc(mvtS(KEY[0].t)),b:esc(mvtS(KEY[KEY.length-1].t))})}</div>`);return}G.field.setBounds(L.latLngBounds(OG.b));G.field.setUrl(paint(windGrid(t),OG,RAMP.wind));G.field.setOpacity(1);return}
+ const i=wI(t);if(i<0||i>40){G.field.setOpacity(0);legend(field,`<div style="color:var(--red);font-weight:700">${T('Model starts Wed 05:00')}</div>`);return}
  legend(field);
  if(field==='wave'){const a=await waveStep(i);if(t!==cur||field!=='wave')return;if(!a){G.field.setOpacity(0);return}G.field.setBounds(L.latLngBounds(WX.vg.b));G.field.setUrl(paint(a,WX.vg,RAMP.wave));G.field.setOpacity(1);return}
  const s=await wrfStep(i);if(t!==cur||field!=='rain')return;G.field.setBounds(L.latLngBounds(WX.wg.b));G.field.setUrl(paint(s.r3,WX.wg,RAMP.rain));G.field.setOpacity(1)}
@@ -362,41 +397,41 @@ $('#play').onclick=()=>{const b=$('#play');if(timer){clearInterval(timer);timer=
 setInterval(()=>{if(field==='sat'&&LV.ok!==false)draw()},3e5);
 $('#lay').onclick=e=>{const b=e.target.closest('button');if(!b)return;field=b.dataset.f;$$('#lay button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()};
 $('#ensB').onclick=e=>{const b=e.currentTarget,on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);if(G.ens)on?G.ens.addTo(map):G.ens.remove()};
-function readout(ll,pn){if(pn)pin=ll;const ro=$('#ro');ro.hidden=false;const p=posAt(cur),head=[`<b>${ll.lat.toFixed(2)}°N ${ll.lng.toFixed(2)}°E</b>`,`<span class="m">${esc(mvtS(cur))}${p?` · storm ${Math.round(dist(ll.lat,ll.lng,p.la,p.lo))} km away`:''}</span>`];const ow=windAt(ll.lat,ll.lng,cur);let rows=ow===ow?[`Wind <b>${Math.round(ow/5)*5}</b> km/h, gusts ${Math.round(ow*gustF(cur)/5)*5} <span class="m">(official)</span>`]:[];const base=rows.slice();
+function readout(ll,pn){if(pn)pin=ll;const ro=$('#ro');ro.hidden=false;const p=posAt(cur),head=[`<b>${ll.lat.toFixed(2)}°N ${ll.lng.toFixed(2)}°E</b>`,`<span class="m">${esc(mvtS(cur))}${p?T(' · storm {d} km away',{d:Math.round(dist(ll.lat,ll.lng,p.la,p.lo))}):''}</span>`];const ow=windAt(ll.lat,ll.lng,cur);let rows=ow===ow?[T('Wind <b>{w}</b> km/h, gusts {g} <span class="m">(official)</span>',{w:Math.round(ow/5)*5,g:Math.round(ow*gustF(cur)/5)*5})]:[];const base=rows.slice();
  const fill=()=>ro.innerHTML=head.concat(rows).join('<br>');fill();const i=wI(cur);
- if(WX.wrf&&i>=0&&i<=40)Promise.all([wrfStep(i),waveStep(i)]).then(([s,v])=>{const r=WX.wg.at(s.r3,ll.lng,ll.lat),h=v?WX.vg.at(v,ll.lng,ll.lat):NaN;rows=base.slice();if(r===r)rows.push(`Rain ${r<.5?'&lt;1':r.toFixed(r<10?1:0)} mm / 3 h <span class="m">(model)</span>`);if(h===h)rows.push(`Waves ${h.toFixed(1)} m <span class="m">(model)</span>`);fill()})}
+ if(WX.wrf&&i>=0&&i<=40)Promise.all([wrfStep(i),waveStep(i)]).then(([s,v])=>{const r=WX.wg.at(s.r3,ll.lng,ll.lat),h=v?WX.vg.at(v,ll.lng,ll.lat):NaN;rows=base.slice();if(r===r)rows.push(T('Rain {r} mm / 3 h <span class="m">(model)</span>',{r:r<.5?'&lt;1':r.toFixed(r<10?1:0)}));if(h===h)rows.push(T('Waves {h} m <span class="m">(model)</span>',{h:h.toFixed(1)}));fill()})}
 
 /* === island lookup === */
-let ATN={};
-function islInit(){DATA.atolls.features.forEach(f=>ATN[f.properties.Adm_At_cod]=f.properties.Name.replace(' Atoll',''));
+let ATN={},ATD={};const NM=p=>DVM&&p.name_dv?p.name_dv:p.name,AT=c=>DVM?(ATD[c]||(c==='Malé'||c==='Male\''?'މާލެ':ATN[c]||c)):(ATN[c]||c);
+function islInit(){DATA.atolls.features.forEach(f=>{ATN[f.properties.Adm_At_cod]=f.properties.Name.replace(' Atoll','');ATD[f.properties.Adm_At_cod]=f.properties.name_dv});
  const q=$('#q');q.oninput=()=>{const v=q.value.trim();if(!v){$('#sg').innerHTML='';return}const lv=v.toLowerCase();const m=ISL.filter(o=>o.p.name.toLowerCase().includes(lv)||(o.p.name_dv||'').includes(v)).slice(0,6);
-  $('#sg').innerHTML=m.length?m.map(o=>`<li><button data-i="${o.i}"><span>${esc(o.p.name)} <span class="sub" style="margin:0;display:inline">${esc(ATN[o.p.atoll]||o.p.atoll)}</span></span><span class="dv">${esc(o.p.name_dv||'')}</span></button></li>`).join(''):'<li class="sub" style="padding:10px 14px;margin:0">No inhabited island by that name</li>'};
+  $('#sg').innerHTML=m.length?m.map(o=>`<li><button data-i="${o.i}"><span>${esc(NM(o.p))} <span class="sub" style="margin:0;display:inline">${esc(AT(o.p.atoll))}</span></span><span class="dv">${esc(DVM?o.p.name:(o.p.name_dv||''))}</span></button></li>`).join(''):`<li class="sub" style="padding:10px 14px;margin:0">${T('No inhabited island by that name')}</li>`};
  $('#sg').onclick=e=>{const b=e.target.closest('button');if(b){pick(+b.dataset.i,false);$('#sg').innerHTML='';q.value=''}}}
 function nearF(fc,o){let b=null,bd=1e9;fc.features.forEach(f=>{const[lo,la]=f.geometry.coordinates,d=dist(o.la,o.lo,la,lo);if(d<bd){bd=d;b=f}});return b&&{f:b,d:bd}}
 function pick(i,fromMap){const o=ISL[i],p=o.p,c=closest(o.la,o.lo),s=p.strike??0;
  const v=c.z>=2||s>=60?['Very high risk','#e0321f']:c.z===1||s>=30?['High risk','#ef7d14']:s>=10?['Moderate risk','#c99a00']:['Lower risk','#6f8790'];
- const pc=x=>x==null?'–':x+'%',hs=nearF(DATA.hospitals,o),sc=nearF(DATA.schools,o),fd=x=>x.d<2?'on the island':Math.round(x.d)+' km';
- $('#ires').innerHTML=`<h3>${esc(p.name)} <span class="dv" style="font-size:.8em">${esc(p.name_dv||'')}</span></h3><p class="sub" style="margin:2px 0 0">${esc(ATN[p.atoll]||p.atoll)} atoll${p.pop22_est||p.pop_atlas?` · ${Math.round(p.pop22_est||p.pop_atlas).toLocaleString()} people`:''}</p>
- <span class="verd" style="background:${v[1]}">${v[0]}</span>
- <p style="font-size:14.5px;margin-top:4px">Storm centre closest around <b>${esc(mvtS(c.t))}</b>, about <b>${c.d<20?'overhead':Math.round(c.d/5)*5+' km away'}</b> · <span style="color:${ZN[c.z][1]};font-weight:700">${ZN[c.z][0]}</span></p>
- <div class="ch"><div><b>${pc(p.ec_g25)}</b><span>gusts over 90 km/h</span></div><div><b>${pc(p.ec_r100)}</b><span>100 mm+ rain in a day</span></div><div><b>${pc(p.ec_w4)}</b><span>waves over 4 m</span></div></div>
- <div class="mg"><svg id="mg" role="img" aria-label="Wind and rain forecast"></svg></div><p class="sub" style="margin-top:2px">Wind: official JTWC forecast. Rain: MMS model run Wed 05:00.</p>
- <div class="near">${hs?`<div><span>Nearest health centre</span><b>${esc(hs.f.properties.NAME)} · ${fd(hs)}</b></div>`:''}${sc?`<div><span>Nearest school (possible shelter)</span><b>${esc(sc.f.properties.Name)} · ${fd(sc)}</b></div>`:''}<div><span>Surge zone · flood rating</span><b>${esc(p.surge_zone||'–')} · ${esc(p.flood||'–')}</b></div></div>
- <p style="margin-top:10px"><button class="ghost" id="smap">Show on map</button></p>`;
+ const pc=x=>x==null?'–':x+'%',hs=nearF(DATA.hospitals,o),sc=nearF(DATA.schools,o),fd=x=>x.d<2?T('on the island'):Math.round(x.d)+' km';
+ $('#ires').innerHTML=`<h3>${esc(NM(p))} <span ${DVM?'':'class="dv" '}style="font-size:.8em">${esc(DVM?p.name:(p.name_dv||''))}</span></h3><p class="sub" style="margin:2px 0 0">${esc(AT(p.atoll))} ${T('atoll')}${p.pop22_est||p.pop_atlas?` · ${T('{n} people',{n:Math.round(p.pop22_est||p.pop_atlas).toLocaleString()})}`:''}</p>
+ <span class="verd" style="background:${v[1]}">${T(v[0])}</span>
+ <p style="font-size:14.5px;margin-top:4px">${T('Storm centre closest around <b>{t}</b>, about <b>{d}</b> · {z}',{t:esc(mvtS(c.t)),d:c.d<20?T('overhead'):T('{n} km away',{n:Math.round(c.d/5)*5}),z:`<span style="color:${ZN[c.z][1]};font-weight:700">${T(ZN[c.z][0])}</span>`})}</p>
+ <div class="ch"><div><b>${pc(p.ec_g25)}</b><span>${T('gusts over 90 km/h')}</span></div><div><b>${pc(p.ec_r100)}</b><span>${T('100 mm+ rain in a day')}</span></div><div><b>${pc(p.ec_w4)}</b><span>${T('waves over 4 m')}</span></div></div>
+ <div class="mg"><svg id="mg" role="img" aria-label="Wind and rain forecast"></svg></div><p class="sub" style="margin-top:2px">${T('Wind: official JTWC forecast. Rain: MMS model run Wed 05:00.')}</p>
+ <div class="near">${hs?`<div><span>${T('Nearest health centre')}</span><b>${esc(hs.f.properties.NAME)} · ${fd(hs)}</b></div>`:''}${sc?`<div><span>${T('Nearest school (possible shelter)')}</span><b>${esc(sc.f.properties.Name)} · ${fd(sc)}</b></div>`:''}<div><span>${T('Surge zone · flood rating')}</span><b>${esc(T(p.surge_zone||'–'))} · ${esc(T(p.flood||'–'))}</b></div></div>
+ <p style="margin-top:10px"><button class="ghost" id="smap">${T('Show on map')}</button></p>`;
  $('#smap').onclick=()=>{$('.map').scrollIntoView({behavior:'smooth',block:'center'});map.flyTo([o.la,o.lo],8.5);readout(L.latLng(o.la,o.lo),true)};
  if(fromMap&&innerWidth<1100)$('.isl').scrollIntoView({behavior:'smooth'});
  meteo(o)}
-async function meteo(o){const svg=$('#mg');svg.innerHTML='<text x="4" y="16" font-size="12" fill="currentColor">Loading forecast…</text>';const ser=[];
+async function meteo(o){const svg=$('#mg');svg.innerHTML='<text x="4" y="16" font-size="12" fill="currentColor">'+T('Loading forecast…')+'</text>';const ser=[];
  for(let i=0;i<33;i++){const s=await wrfStep(i);ser.push({t:W0+i*3*H,r:WX.wg.at(s.r3,o.lo,o.la)})}
  const ws=[];for(let t=W0;t<=W0+96*H;t+=H){const w=windAt(o.la,o.lo,t);if(w===w)ws.push({t,w})}
  const dr=()=>{const W=svg.clientWidth,Ht=svg.clientHeight;if(!W)return;const pl=4,pr=4,x=t=>pl+(t-W0)/(32*3*H)*(W-pl-pr),yh=Ht-34,yw=v=>16+(yh-16)*(1-Math.min(v,140)/140),bw=Math.max(2,(W-8)/33*.6);
   const cw0=P('2026-12-11T00:00:00+05:00'),cw1=P('2026-12-11T14:00:00+05:00'),mw=ws.length?Math.max(...ws.map(s=>s.w)):NaN,tot=ser.reduce((a,s)=>a+(s.r===s.r?s.r:0),0);
   let g=`<rect x="${x(cw0)}" y="0" width="${x(cw1)-x(cw0)}" height="${Ht-14}" fill="#e0321f" opacity=".09"/>`;
   [10,11,12,13].forEach(d=>{const ms=P(`2026-12-${pad(d)}T00:00:00+05:00`);g+=`<line x1="${x(ms)}" x2="${x(ms)}" y1="0" y2="${Ht-14}" stroke="var(--line)"/><text x="${x(ms)+3}" y="${Ht-2}" font-size="11" fill="var(--mute)">${D[new Date(ms+5*H).getUTCDay()]}</text>`});
-  g+=`<line x1="${pl}" x2="${W-pr}" y1="${yw(62)}" y2="${yw(62)}" stroke="#b08900" stroke-dasharray="3 4"/><text x="${W-pr}" y="${yw(62)-3}" text-anchor="end" font-size="10.5" fill="#b08900">gale 62</text>`;
+  g+=`<line x1="${pl}" x2="${W-pr}" y1="${yw(62)}" y2="${yw(62)}" stroke="#b08900" stroke-dasharray="3 4"/><text x="${W-pr}" y="${yw(62)-3}" text-anchor="end" font-size="10.5" fill="#b08900">${T('gale 62')}</text>`;
   ser.forEach(s=>{if(s.r===s.r&&s.r>.2){const h=Math.min(s.r,40)/40*(yh-30);g+=`<rect x="${(x(s.t)-bw/2).toFixed(1)}" y="${(yh-h).toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" rx="1.5" fill="#3a63c8" opacity=".75"/>`}});
   g+=`<polyline points="${ws.map(s=>`${x(s.t).toFixed(1)},${yw(s.w).toFixed(1)}`).join(' ')}" fill="none" stroke="#e0321f" stroke-width="2.4" stroke-linejoin="round"/>`;
-  g+=`<text x="${pl}" y="11" font-size="11.5" font-weight="700" fill="#e0321f">Official wind · peak ${mw===mw?Math.round(mw/5)*5:'–'} km/h</text><text x="${W-pr}" y="11" text-anchor="end" font-size="11.5" font-weight="700" fill="#3a63c8">Rain · ${Math.round(tot)} mm total</text>`;
+  g+=`<text x="${pl}" y="11" font-size="11.5" font-weight="700" fill="#e0321f">${T('Official wind · peak {p} km/h',{p:mw===mw?Math.round(mw/5)*5:'–'})}</text><text x="${W-pr}" y="11" text-anchor="end" font-size="11.5" font-weight="700" fill="#3a63c8">${T('Rain · {n} mm total',{n:Math.round(tot)})}</text>`;
   const nx=x(Date.now());if(nx>pl&&nx<W-pr)g+=`<line x1="${nx}" x2="${nx}" y1="14" y2="${Ht-14}" stroke="var(--ink)" stroke-width="1.2"/>`;
   svg.innerHTML=g};dr();new ResizeObserver(dr).observe(svg)}
 
@@ -406,11 +441,11 @@ function tideInit(){$('#tdB').onclick=e=>{const b=e.target.closest('button');if(
 function tide(){const o=DATA.tide[tst],svg=$('#tdS'),W=svg.clientWidth,Ht=svg.clientHeight;if(!W)return;const t0=P(o.t0),st=o.step_min*6e4,a=P('2026-12-10T12:00:00+05:00'),b=P('2026-12-12T00:00:00+05:00'),x=ms=>(ms-a)/(b-a)*W,y=v=>8+(0.55-v)/1.1*(Ht-26);
  let d='';o.h.forEach((v,i)=>{const ms=t0+i*st;if(ms<a||ms>b)return;d+=(d?'L':'M')+x(ms).toFixed(1)+' '+y(v).toFixed(1)});
  const cw0=P('2026-12-11T00:00:00+05:00'),cw1=P('2026-12-11T14:00:00+05:00'),ex=o.extremes.map(e=>({k:e[0],t:P(e[1]),v:e[2]})).filter(e=>e.t>=a&&e.t<=b);
- let g=`<rect x="${x(cw0)}" y="0" width="${x(cw1)-x(cw0)}" height="${Ht-16}" fill="#e0321f" opacity=".1"/><text x="${x(cw0)+4}" y="${Ht-20}" font-size="10.5" fill="#e0321f" font-weight="700">crossing</text><line x1="0" x2="${W}" y1="${y(0)}" y2="${y(0)}" stroke="var(--line)"/><path d="${d}" fill="none" stroke="#2266b0" stroke-width="2.2"/>`;
+ let g=`<rect x="${x(cw0)}" y="0" width="${x(cw1)-x(cw0)}" height="${Ht-16}" fill="#e0321f" opacity=".1"/><text x="${x(cw0)+4}" y="${Ht-20}" font-size="10.5" fill="#e0321f" font-weight="700">${T('crossing')}</text><line x1="0" x2="${W}" y1="${y(0)}" y2="${y(0)}" stroke="var(--line)"/><path d="${d}" fill="none" stroke="#2266b0" stroke-width="2.2"/>`;
  ex.filter(e=>e.k==='high').forEach(e=>g+=`<circle cx="${x(e.t)}" cy="${y(e.v)}" r="3.5" fill="#2266b0"/><text x="${x(e.t)}" y="${y(e.v)-6}" text-anchor="middle" font-size="10.5" fill="var(--mute)">${pad(new Date(e.t+5*H).getUTCHours())}:${pad(new Date(e.t+5*H).getUTCMinutes())}</text>`);
  [11,12].forEach(dd=>{const ms=P(`2026-12-${dd}T00:00:00+05:00`);g+=`<text x="${Math.min(x(ms)+3,W-24)}" y="${Ht-3}" font-size="11" fill="var(--mute)">${D[new Date(ms+5*H).getUTCDay()]}</text>`});
  svg.innerHTML=g;const hi=ex.filter(e=>e.k==='high'&&e.t>=P('2026-12-10T22:00:00+05:00')&&e.t<=P('2026-12-11T16:00:00+05:00'));
- $('#tdT').innerHTML=hi.length?'High tide '+hi.map(e=>`<b>${esc(mvtS(e.t))}</b> (${e.v>0?'+':''}${e.v.toFixed(2)} m)`).join(' and ')+'. Surge on top of high water floods most.':''}
+ $('#tdT').innerHTML=hi.length?T('High tide {l}. Surge on top of high water floods most.',{l:hi.map(e=>`<b>${esc(mvtS(e.t))}</b> (${e.v>0?'+':''}${e.v.toFixed(2)} m)`).join(T(' and '))}):''}
 }
 
 </script>

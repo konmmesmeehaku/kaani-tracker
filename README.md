@@ -12,6 +12,17 @@ Not an official warning. Follow the Maldives Meteorological Service (MMS) and ND
 - "Live model" tab: ECMWF wind map from Windy.
 - Island lookup, closest atolls, tide chart, emergency numbers, preparedness checklist.
 
+
+## Languages
+The page is available in English and Dhivehi (Thaana, right-to-left). Use the button in the header, or open
+`?lang=dv` / `?lang=en`. The choice is remembered on the device, and a Dhivehi browser opens in Dhivehi.
+- `i18n.js` holds all Dhivehi text. Static page text is keyed by `data-i` ids; dynamic text is keyed by its English wording.
+- The summary text (headline, paragraph, alert note, timeline steps) has a Dhivehi copy in `LIVE.dv`. It is shown only while
+  `LIVE.dv.src` equals the English headline; otherwise the page shows the English summary with a short note.
+  When you change the English summary, update `LIVE.dv` (and its `src`) too.
+- The Dhivehi wording should be checked by a native speaker before it is relied on for public safety messaging.
+- Font: Noto Sans Thaana (SIL OFL, `fonts/NotoSansThaana-LICENSE.txt`).
+
 ## How it stays up to date
 | Part | How |
 |---|---|
